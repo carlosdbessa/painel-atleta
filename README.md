@@ -38,6 +38,8 @@ Next.js no Vercel, base de dados no Supabase, dados da API pessoal da Garmin (s�
 - Atualiza todas as manhãs (`vercel.json`, 7h UTC) e sempre que abres o painel com dados de há mais de 30 minutos.
 - Cada atualização repete os últimos 7 dias, porque a Garmin ainda os pode corrigir.
 - A carga é calculada ao abrir. Se mudares a FC máxima, todo o histórico é recalculado.
+- O mapa e os ritmos de cada corrida ficam guardados na primeira vez que a abres.
+- O fundo do mapa vem do OpenStreetMap, que vê a zona pedida e o teu IP, mas não o percurso.
 - As tabelas têm RLS sem políticas: só o servidor lhes acede.
 - A chave da Garmin dura no máximo um ano. Quando expirar, troca `GARMIN_API_KEY` no Vercel e faz Redeploy.
 
@@ -54,5 +56,6 @@ npm run dev
 - `public/`: ícones e manifesto da app instalada
 - `conteudo/painel.html`: o aspeto e o cálculo da prontidão
 - `lib/garmin.js`: o que se lê da Garmin
+- `lib/fit.js`: os ritmos por quilómetro e o percurso, lidos do ficheiro do relógio
 - `lib/dados.js`: o cálculo da carga
 - `lib/sync.js`: a atualização

@@ -48,12 +48,19 @@ button,summary,input,textarea{font:inherit;color:inherit}:focus-visible{outline:
 </div></section>
 
 <style>
+.tt{display:flex;gap:8px;align-items:center}.tt h2{margin-right:auto}.tt button{width:44px;padding:0;border-color:var(--line);font-size:18px}.tt button:disabled{opacity:.35;cursor:default}
+#mapa{position:relative;height:320px;margin-top:14px;overflow:hidden;border-radius:8px;background:var(--tint)}#mapa img{position:absolute;max-width:none}#mapa svg{position:absolute;inset:0;height:100%}#mapa svg text{fill:#fff;font:600 12px Barlow,sans-serif}
+#mapa small{position:absolute;right:0;bottom:0;padding:2px 8px;background:var(--bg);font-size:13px}#mapa a{color:inherit}@media(prefers-color-scheme:dark){#mapa .az{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.85)}}
 .obj{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--line)}.obj .n{font-size:32px;text-align:right}
 #lista label{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line);cursor:pointer}
 input[type=checkbox]{width:24px;height:24px;accent-color:var(--red)}#lista input:checked+span{text-decoration:line-through;color:var(--dim)}
 </style>
 <section class="band"><div class="in two">
-<div><h2>Último treino</h2><p id="treino" style="margin-top:6px"></p><svg id="gsplit" height="210" role="img" aria-label="Ritmo de cada quilómetro"></svg><small class="dim" id="nsplit"></small></div>
+<div><div class="tt"><h2 id="ttreino">Último treino</h2><button id="tant" aria-label="Treino anterior">←</button><button id="tseg" aria-label="Treino seguinte">→</button></div>
+<p id="treino" style="margin-top:6px"></p><p class="dim" id="testado" role="status"></p>
+<div id="mapa" hidden role="img" aria-label="Mapa do percurso"></div>
+<div id="ritmos" hidden><h3 style="margin:22px 0 0;font-size:16px;font-weight:600">Ritmo por quilómetro</h3><svg id="gsplit" height="190" role="img" aria-label="Ritmo de cada quilómetro"></svg>
+<small class="dim">Barra mais alta, mais rápido.</small><details><summary>Ver todos os quilómetros</summary><table id="tabkm"></table></details></div></div>
 <div><h2>Hoje</h2><div id="lista" style="margin-top:12px"></div><small class="dim" id="guardar" role="status"></small></div>
 </div></section>
 
@@ -140,11 +147,26 @@ function forma(){const s=$('gforma'),w=s.clientWidth,h=270,o=dados.slice(-90),c=
  let a=Y(c.ctl),b=Y(c.atl);if(Math.abs(a-b)<34){const m=(a+b)/2,q=a<=b?-17:17;a=m+q;b=m-q}
  const e=(y,n,v,cor)=>`<circle cx="${R+8}" cy="${y-4}" r="4" fill="${cor}"/><text x="${R+16}" y="${y}">${n}</text><text x="${R+16}" y="${y+15}" style="fill:var(--ink);font-weight:600">${Math.round(v)}</text>`,g=(R-30)/(o.length-1);
  s.innerHTML=[lo,(lo+hi)/2,hi].map(v=>`<path d="M30 ${Y(v)}H${R}" stroke="var(--line)"/><text x="0" y="${Y(v)+4}">${Math.round(v)}</text>`).join('')+`<path d="${L('atl')}" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="${L('ctl')}" fill="none" stroke="var(--red)" stroke-width="3"/>`+e(a,'Forma',c.ctl,'var(--red)')+e(b,'Fadiga',c.atl,'var(--blue)')+`<path id="mira" stroke="var(--dim)"/>`+[0,o.length>>1,o.length-1].map((i,j)=>`<text x="${X(i)}" y="${h-6}" text-anchor="${['start','middle','end'][j]}">${curta(o[i].d)}</text>`).join('')+o.map((x,i)=>`<rect x="${X(i)-g/2}" y="0" width="${g}" height="${h}" fill="transparent" data-m="${X(i)}" data-t="${curta(x.d)}: forma ${Math.round(x.ctl)}, fadiga ${Math.round(x.atl)}, frescura ${sinal(x.tsb)}"/>`).join('')}
-function splits(){const x=[...dados].reverse().find(x=>x.km>0),s=$('gsplit');if(!x){s.innerHTML='';$('treino').textContent='Ainda sem treinos.';return}
- const r=x.min*60/x.km;$('treino').textContent=`${curta(x.d)}: ${f1(x.km)} km em ${hm(x.min/60)}`+(x.min?`, a ${ritmo(r)} por km. Carga ${Math.round(x.carga)}.`:'.');
- s.style.display=real?'none':'';$('nsplit').textContent=real?'':'Ritmo de cada quilómetro. Barra mais alta, mais rápido. O mapa do percurso entra com os dados do relógio.';if(real)return;
- const n=Math.floor(x.km),a=[...Array(n)].map((_,i)=>r+9-18*i/Math.max(1,n-1)+Math.sin(i*2.3)*4),m=a.indexOf(Math.min(...a));
- barras('gsplit',a.map((v,i)=>({y:-v,r:ritmo(v),x:i+1,t:`Km ${i+1}: ${ritmo(v)}`})),{min:-(r+30),max:-Math.min(...a),forte:i=>i==m,rot:i=>n<10||i%3==0})}
+const TR=INICIAL.treinos,DET={};let it=0;
+const LX=l=>(l+180)/360,LY=l=>{const a=l*Math.PI/180;return(1-Math.log(Math.tan(a)+1/Math.cos(a))/Math.PI)/2};
+function mapa(R){const m=$('mapa');m.hidden=!R.length;if(!R.length)return;const w=m.clientWidth,h=m.clientHeight;if(!w)return;
+ const P=R.map(p=>[LX(p[1]),LY(p[0]),p[2]]),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const z=Math.min(17,Math.log2(Math.min((w-56)/Math.max(x1-x0,1e-9),(h-64)/Math.max(y1-y0,1e-9))/256)),W=256*2**z,ox=(x0+x1)/2*W-w/2,oy=(y0+y1)/2*W-h/2;
+ const Z=Math.min(19,Math.round(z)+(devicePixelRatio>1?1:0)),T=W/2**Z;let a='';
+ for(let i=Math.floor(ox/T);i*T<ox+w;i++)for(let j=Math.floor(oy/T);j*T<oy+h;j++)if(j>=0&&j<2**Z&&i>=0&&i<2**Z)a+=`<img alt="" referrerpolicy="strict-origin-when-cross-origin" src="https://tile.openstreetmap.org/${Z}/${i}/${j}.png" style="left:${i*T-ox}px;top:${j*T-oy}px;width:${T+.5}px;height:${T+.5}px">`;
+ const q=P.map(p=>[p[0]*W-ox,p[1]*W-oy,p[2]]),d='M'+q.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),tot=q.at(-1)[2]/1000,passo=tot>25?5:tot>12?2:1;let k='';
+ for(let n=passo;n<tot;n+=passo){const p=q.find(p=>p[2]>=n*1000);if(p)k+=`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#1f1512"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle">${n}</text>`}
+ const pt=(p,c)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${c}" stroke="#fff" stroke-width="3"/>`;
+ m.innerHTML=`<div class="az">${a}</div><svg viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c23a22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${k}${pt(q.at(-1),'#1f1512')}${pt(q[0],'#2f6b3f')}</svg><small>Verde, partida · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small>`}
+function splits(){const x=TR[it];$('tant').disabled=it>=TR.length-1;$('tseg').disabled=it<=0;$('ttreino').textContent=it?'Treino':'Último treino';if(!x){$('treino').textContent='Ainda sem treinos.';return}
+ $('treino').textContent=`${dia(x.d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}: ${f1(x.km)} km em ${tempo(x.min*60)}, a ${ritmo(x.min*60/x.km)} por km${x.fc?`, ${Math.round(x.fc)} bpm`:''}.`;
+ const t=DET[x.id],K=t?.km??[];$('ritmos').hidden=!K.length;mapa(t?.rota??[]);if(!K.length)return;
+ const a=K.map(k=>k.s/k.m*1000),n=a.length,u=K.map((k,i)=>k.m<1000?f1(i+k.m/1000):String(i+1)),mi=Math.min(...a),mx=Math.max(...a),m=a.indexOf(mi),e=K.map((k,i)=>`Km ${u[i]}: ${ritmo(a[i])}${k.fc?`, ${k.fc} bpm`:''}`);
+ barras('gsplit',a.map((v,i)=>({y:-v,r:ritmo(v),x:u[i],t:e[i]})),{min:-(mx+Math.max(15,(mx-mi)*.5)),max:-mi,forte:i=>i==m,rot:i=>n<10||i%Math.ceil(n/8)==0});
+ $('tabkm').innerHTML='<tr><th>Km<th>Ritmo<th>FC</tr>'+K.map((k,i)=>`<tr><td>${u[i]}<td>${ritmo(a[i])}<td>${k.fc??'–'}</tr>`).join('')}
+async function treino(){const x=TR[it];splits();if(!x)return;const s=$('testado');if(DET[x.id]){s.textContent=DET[x.id].rota.length?'':'Sem GPS neste treino.';return}
+ s.textContent='A ler o ficheiro do treino…';try{DET[x.id]=await api('/api/treino?id='+x.id);if(TR[it]===x)treino()}catch(e){if(TR[it]===x)s.textContent=e.message}}
+$('tant').onclick=()=>{it++;treino()};$('tseg').onclick=()=>{it--;treino()};
 function tabela(){$('tab').innerHTML='<tr><th>Dia<th>Nota<th>Km<th>HRV<th>FC<th>Sono</tr>'+dados.slice(-14).reverse().map(x=>`<tr><td>${curta(x.d)}<td>${nota(x)??'–'}<td>${f1(x.km)}<td>${x.hrv??'–'}<td>${x.fc??'–'}<td>${x.sono==null?'–':hm(x.sono)}</tr>`).join('')}
 function tudo(){topo();graficos();tabela()}
 function pesos(){const t=F.reduce((a,f)=>a+W[f.k],0);for(const f of F){$('w-'+f.k).value=W[f.k];$('o-'+f.k).textContent=t?Math.round(W[f.k]/t*100)+'%':'0%'}}
@@ -176,7 +198,7 @@ addEventListener('pointermove',mostra);addEventListener('pointerdown',mostra);ad
 for(const[k]of TAREFAS)$('c-'+k).checked=!!feitos[k];
 if(INICIAL.pesos)for(const f of F)W[f.k]=INICIAL.pesos[f.k]??f.w;
 pesos();
-if(INICIAL.dias.length>=14){dados=calc(INICIAL.dias);tudo();const ro=new ResizeObserver(graficos);ro.observe($('gforma'))}
+if(INICIAL.dias.length>=14){dados=calc(INICIAL.dias);tudo();const ro=new ResizeObserver(graficos);ro.observe($('gforma'));treino()}
 else{$('veredito').textContent='Ainda não há dados';$('porque').textContent='Os teus dados da Garmin aparecem aqui assim que a primeira atualização terminar. Vê o estado no fundo da página.';document.querySelector('.palco').hidden=true;document.querySelector('.palco').style.display='none'}
 // Instalada no telemóvel, a página fica em memória: ao voltar, recarrega se já for antiga ou de outro dia.
 const aberta=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&!$('sinc').disabled&&(Date.now()-aberta>18e5||iso(new Date())!=HOJE))location.reload()});
