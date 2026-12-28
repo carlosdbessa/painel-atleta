@@ -39,6 +39,7 @@ Next.js no Vercel, base de dados no Supabase, dados da API pessoal da Garmin (s�
 - Cada atualização repete os últimos 7 dias, porque a Garmin ainda os pode corrigir.
 - A carga é calculada ao abrir. Se mudares a FC máxima, todo o histórico é recalculado.
 - O mapa e os ritmos de cada corrida ficam guardados na primeira vez que a abres.
+- A origem da FC (banda ou pulso) vem do mesmo ficheiro e é registada para as corridas novas.
 - O fundo do mapa vem do OpenStreetMap, que vê a zona pedida e o teu IP, mas não o percurso.
 - As tabelas têm RLS sem políticas: só o servidor lhes acede.
 - A chave da Garmin dura no máximo um ano. Quando expirar, troca `GARMIN_API_KEY` no Vercel e faz Redeploy.

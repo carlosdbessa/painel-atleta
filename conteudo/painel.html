@@ -188,7 +188,7 @@ function mapa(R){const m=$('mapa');m.hidden=!R.length;if(!R.length)return;const 
  const pt=(p,c)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${c}" stroke="#fff" stroke-width="3"/>`;
  m.innerHTML=`<div class="az">${a}</div><svg viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c23a22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${k}${pt(q.at(-1),'#1f1512')}${pt(q[0],'#2f6b3f')}</svg><small>Verde, partida · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small>`}
 function splits(){const x=TR[it];$('tant').disabled=it>=TR.length-1;$('tseg').disabled=it<=0;$('ttreino').textContent=it?'Treino':'Último treino';if(!x){$('treino').textContent='Ainda sem treinos.';return}
- $('treino').textContent=`${dia(x.d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}: ${f1(x.km)} km em ${x.min<60?ritmo(x.min*60):tempo(x.min*60)}, a ${ritmo(x.min*60/x.km)} por km${x.fc?`, ${Math.round(x.fc)} bpm`:''}.`;
+ $('treino').textContent=`${dia(x.d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}: ${f1(x.km)} km em ${x.min<60?ritmo(x.min*60):tempo(x.min*60)}, a ${ritmo(x.min*60/x.km)} por km${x.fc?`, ${Math.round(x.fc)} bpm`:''}.`;const sf=DET[x.id]?.sensor??x.sensor;if(x.fc&&sf)$('treino').textContent+=sf=='banda'?' FC medida com banda cardíaca.':' FC medida no pulso.';
  const t=DET[x.id],K=t?.km??[];$('ritmos').hidden=!K.length;mapa(t?.rota??[]);if(!K.length)return;
  const a=K.map(k=>k.s/k.m*1000),n=a.length,u=K.map((k,i)=>k.m<1000?f1(i+k.m/1000):String(i+1)),mi=Math.min(...a),mx=Math.max(...a),m=a.indexOf(mi),e=K.map((k,i)=>`Km ${u[i]}: ${ritmo(a[i])}${k.fc?`, ${k.fc} bpm`:''}`);
  barras('gsplit',a.map((v,i)=>({y:-v,r:ritmo(v),x:u[i],t:e[i]})),{min:-(mx+Math.max(15,(mx-mi)*.5)),max:-mi,forte:i=>i==m,rot:i=>n<10||i%Math.ceil(n/8)==0});
@@ -204,7 +204,7 @@ const agora=Math.max(0,Math.min(PL.length-1,Math.floor((dia(HOJE)-dia(PL[0].ini)
 const segs=t=>{const[a,b]=t.split(':');return a*60+ +b};
 // Só compara o ritmo nas corridas fáceis e nos longos simples: nas outras, a média inclui aquecimento e pausas.
 function comparar(x,r){const m=/^(Corrida fácil|Longo), (\d:\d\d)–(\d:\d\d)$/.exec(x.t);if(!m)return'';const a=segs(m[2]),b=segs(m[3]);r=Math.round(r);return r<a?`${a-r} s mais rápido`:r>b?`${r-b} s mais lento`:'no ritmo previsto'}
-function feitoDia(d,x){const f=dados?.find(y=>y.d==d);if(!f?.km)return d<HOJE&&x.km?'<span class="dim">Não correste</span>':'';const r=f.min*60/f.km,q=comparar(x,r);return`<strong>${kmt(f.km)} km</strong>${ritmo(r)} por km${f.bpm?`<br>${f.bpm} bpm`:''}${q?`<small class="dim">${q}</small>`:''}`}
+function feitoDia(d,x){const f=dados?.find(y=>y.d==d);if(!f?.km)return d<HOJE&&x.km?'<span class="dim">Não correste</span>':'';const r=f.min*60/f.km,q=comparar(x,r);return`<strong>${kmt(f.km)} km</strong>${ritmo(r)} por km${f.bpm?`<br>${f.bpm} bpm${f.sensor?`<small class="dim">FC: ${f.sensor}</small>`:''}`:''}${q?`<small class="dim">${q}</small>`:''}`}
 function plano(){const s=PL[is],ds=sem(is),p=prev(is),c=corr(is);$('sant').disabled=!is;$('sseg').disabled=is==PL.length-1;
  $('tplano').textContent=`${is==agora?'Esta semana: ':`Semana ${is+1}: `}${kmt(p)}\u00a0km`;
  $('rplano').textContent=`Semana ${is+1} de ${PL.length}, ${curta(ds[0])} a ${curta(ds[6])}. Fase: ${s.fase}.`+(ds[0]<=HOJE?` Já correste ${kmt(c)} km.`:'');$('nplano').textContent=s.nota;
