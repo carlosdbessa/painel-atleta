@@ -68,6 +68,20 @@ S = [
     [(8, F), (8, F), (10, '3 × 1 km a 3:19, 2 min a trote'), (6, F), (0, O), (4, 'Solto, com 4 retas'), (21.1, 'Meia Maratona de Copenhaga. Objetivo: 1h09:59')],
 ]
 
+# Ritmo das corridas fáceis e dos longos, a partir de cada semana. Desce à medida que a forma volta.
+RITMOS = [(1, '4:50–5:10', '4:55–5:10'), (4, '4:45–5:00', '4:50–5:05'), (7, '4:35–4:50', '4:40–4:55'), (11, '4:30–4:45', '4:35–4:50'),
+          (15, '4:20–4:35', '4:25–4:40'), (23, '4:15–4:30', '4:20–4:35')]
+
+
+def com_ritmo(i, t):
+    _, facil, longo = [x for x in RITMOS if x[0] <= i + 1][-1]
+    if t == F: return f'{F}, {facil}'
+    if t == L: return f'Longo, {longo}'
+    if t.startswith('Fácil, com'): return t.replace('Fácil, com', f'Fácil a {facil}, com', 1)
+    if t.startswith('Solta, com'): return t.replace('Solta, com', f'Solta a {facil}, com', 1)
+    if t.startswith('Longo, com'): return t.replace('Longo, com', f'Longo a {longo}, com', 1)
+    return t
+
 
 def tipo(t):
     if t == O: return 'descanso'
@@ -93,7 +107,7 @@ assert len(fases) == len(S) == 38 and INICIO + timedelta(7 * 38 - 1) == PROVA
 saida = []
 for i, s in enumerate(S):
     assert len(s) == 7
-    d = [{'tipo': tipo(t), 'km': k, 't': t, 'x': extra(i, j)} for j, (k, t) in enumerate(s)]
+    d = [{'tipo': tipo(t), 'km': k, 't': com_ritmo(i, t), 'x': extra(i, j)} for j, (k, t) in enumerate(s)]
     assert i == 37 or all(x['km'] == 0 or x['km'] >= MINIMO for x in d), i + 1
     assert all((x['km'] == 0) == (x['tipo'] == 'descanso') for x in d), i + 1
     saida.append({'ini': (INICIO + timedelta(7 * i)).isoformat(), 'fase': fases[i][0], 'nota': fases[i][2],
