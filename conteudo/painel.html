@@ -53,6 +53,12 @@ dialog label{display:block;margin-top:14px}dialog input{width:100%;min-height:44
 <dialog id="ed"><form method="dialog"><h2 id="edt"></h2><label>Quilómetros<input id="edkm" type="number" inputmode="decimal" min="0" max="100" step="0.1" required></label>
 <label>Treino<input id="edtx" maxlength="200" required></label><div><button class="p" value="ok">Guardar</button><button value="repor" formnovalidate>Repor</button><button value="" formnovalidate>Cancelar</button></div></form></dialog>
 
+<section class="band"><div class="in two">
+<div><h2 id="tpeso"></h2><p class="dim" id="rpeso"></p><svg id="gpeso" height="230" role="img" aria-label="Peso registado e caminho até ao objetivo"></svg></div>
+<div><h2>Registar peso</h2><form id="fpeso" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0"><label>Dia<br><input id="pd" type="date" required></label><label>Quilos<br><input id="pk" type="number" inputmode="decimal" min="40" max="150" step="0.1" required></label><button class="p">Guardar</button></form>
+<p class="dim">De manhã, antes do pequeno-almoço, duas ou três vezes por semana. De um dia para o outro oscila um quilo ou mais: olha para a média, não para a pesagem.</p><p id="apeso" role="status" style="margin-top:12px"></p><button id="undop" style="margin-top:12px" hidden>Apagar a última pesagem</button></div>
+</div></section>
+
 
 <main>
 <section class="band"><div class="in two">
@@ -90,7 +96,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--red)}#lista input
 .peso{display:grid;grid-template-columns:minmax(116px,1fr) minmax(90px,220px) 48px;gap:4px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .peso small{grid-column:1/-1}.peso input{width:100%;height:44px;accent-color:var(--red)}.peso output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 button{min-height:44px;padding:8px 18px;border:1px solid var(--ink);background:none;border-radius:6px;cursor:pointer}button.p{background:var(--ink);color:var(--bg)}
-summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}#ffc input{width:120px;min-height:44px;padding:8px 12px;background:var(--bg);border:1px solid var(--dim);border-radius:6px}
+summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}#fpeso #pd{width:170px}#ffc input,#fpeso input{width:120px;min-height:44px;padding:8px 12px;background:var(--bg);border:1px solid var(--dim);border-radius:6px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 8px;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}
 #dica{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:14px;max-width:230px}
 </style>
@@ -156,7 +162,7 @@ function graficos(){
  barras('g14',u.map((x,i)=>({y:N[i],r:N[i],x:curta(x.d),t:`${curta(x.d)}: ${N[i]??'sem dados'}`})),{max:100,forte:i=>i==u.length-1,rot:i=>i==0||i==7||i==u.length-1});
  const s=semanas(),k=s.map(x=>x[1]),ant=k.slice(-5,-1);$('tkm').textContent=`${Math.round(k.at(-1))} km esta semana.`+(ant.length?` Média das ${ant.length} anteriores: ${Math.round(med(ant))} km.`:'');
  barras('gkm',s.map(x=>({y:x[1],r:Math.round(x[1]),x:curta(x[0]),t:`Semana de ${curta(x[0])}: ${Math.round(x[1])} km`})),{max:Math.max(1,...k),forte:i=>i==s.length-1,rot:i=>i==0||i==(s.length>>1)||i==s.length-1});
- forma();splits();plano()}
+ forma();splits();plano();peso()}
 function forma(){const s=$('gforma'),w=s.clientWidth,h=270,o=dados.slice(-90),c=o.at(-1);if(!w)return;
  const all=o.flatMap(x=>[x.ctl,x.atl]),lo=Math.floor(Math.min(...all)/10)*10,hi=Math.ceil((Math.max(...all)+1)/10)*10,R=w-74,X=i=>30+i/(o.length-1)*(R-30),Y=v=>12+(hi-v)/(hi-lo)*(h-44),L=k=>o.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1)).join('');
  const p=o.length>28?c.ctl-o.at(-29).ctl:0;$('tforma').textContent=o.length<=28?'Forma e fadiga':Math.abs(p)<2?'A forma está estável há quatro semanas':`A forma ${p>0?'subiu':'desceu'} ${Math.round(Math.abs(p))} pontos em quatro semanas`;
@@ -201,6 +207,22 @@ function plano(){const s=PL[is],ds=sem(is),p=prev(is),c=corr(is);$('sant').disab
 $('sant').onclick=()=>{is--;plano()};$('sseg').onclick=()=>{is++;plano()};$('gplano').onclick=e=>{const i=e.target.dataset.s;if(i){is=+i;plano()}};
 let ded;$('dplano').onclick=e=>{const b=e.target.closest('button');if(!b)return;ded=b.dataset.d;const x=doDia(ded);$('edt').textContent=dia(ded).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});$('edkm').value=x.km;$('edtx').value=x.t;$('ed').returnValue='';$('ed').showModal()};
 $('ed').onclose=async()=>{const v=$('ed').returnValue,a={...TROCA};if(v=='ok')TROCA[ded]={km:+$('edkm').value,t:$('edtx').value.trim()||'Treino'};else if(v=='repor')delete TROCA[ded];else return;plano();if(!await grava('plano',{...TROCA})){for(const k in TROCA)delete TROCA[k];Object.assign(TROCA,a);plano();$('rplano').textContent=$('guardar').textContent}};
+const PS=INICIAL.peso,P0={d:'2026-12-28',k:82},P1={d:'2027-07-11',k:72},FIM='2027-09-19',nd=d=>Math.round((dia(d)-dia(P0.d))/D),kg=k=>k.toFixed(1).replace('.',',')+'\u00a0kg';
+const alvo=d=>P0.k+(P1.k-P0.k)*cl(nd(d)/nd(P1.d),0,1),pesagens=()=>({[P0.d]:P0.k,...PS}),media=d=>{const v=Object.entries(pesagens()).filter(([x])=>x<=d&&nd(d)-nd(x)<7).map(x=>x[1]);return v.length?med(v):null};
+function peso(){const A=Object.entries(pesagens()).sort((a,b)=>a[0]<b[0]?-1:1),u=A.at(-1),m=media(u[0]),f=m-P1.k,s=$('gpeso'),w=s.clientWidth,h=230;
+ $('tpeso').textContent=f>.05?`${kg(m)}, faltam ${kg(f)}`:`${kg(m)}, objetivo cumprido`;
+ $('rpeso').textContent=`Média das pesagens dos últimos 7 dias até ${curta(u[0])}. Neste dia, o caminho para os ${P1.k} kg passa por ${kg(alvo(u[0]))}.`;
+ const ant=iso(soma(dia(u[0]),-21)),b=media(ant),q=b!=null&&nd(ant)>=0?(b-m)/3:null;
+ $('apeso').textContent=m<P1.k-1?'Já estás abaixo do objetivo. Mantém o peso: descer mais tira-te força e recuperação.':q>.75?`Estás a perder ${kg(q)} por semana, depressa demais para esta carga. Come mais nos dias de treino forte.`:q!=null?`Ritmo das últimas três semanas: ${q>=0?'menos':'mais'} ${kg(Math.abs(q))} por semana.`:'';
+ $('undop').hidden=!Object.keys(PS).length;if(!w)return;
+ const v=A.map(x=>x[1]),lo=Math.floor(Math.min(P1.k,...v))-1,hi=Math.ceil(Math.max(P0.k,...v))+1,T=nd(FIM),X=d=>34+cl(nd(d),0,T)/T*(w-46),Y=k=>10+(hi-k)/(hi-lo)*(h-40);
+ s.innerHTML=[P1.k,(P0.k+P1.k)/2,P0.k].map(k=>`<path d="M34 ${Y(k)}H${w}" stroke="var(--line)"/><text x="0" y="${Y(k)+4}">${k}</text>`).join('')+`<path d="M${X(P0.d)} ${Y(P0.k)}L${X(P1.d)} ${Y(P1.k)}H${X(FIM)}" fill="none" stroke="var(--dim)" stroke-width="2"/><text x="${X('2027-04-05')+8}" y="${Y(alvo('2027-04-05'))-8}">Caminho até ${P1.k} kg</text>`
+ +(A.length>1?`<path d="M${A.map(x=>X(x[0]).toFixed(1)+' '+Y(media(x[0])).toFixed(1)).join('L')}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`:'')+A.map(x=>`<circle cx="${X(x[0])}" cy="${Y(x[1])}" r="4" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(x[0])}" cy="${Y(x[1])}" r="12" fill="transparent" data-t="${curta(x[0])}: ${kg(x[1])}"/>`).join('')
+ +[[P0.d,'start'],[P1.d,'middle'],[FIM,'end']].map(([d,a])=>`<text x="${X(d)}" y="${h-4}" text-anchor="${a}">${curta(d)}</text>`).join('')}
+$('pd').value=$('pd').max=HOJE;$('pd').min=P0.d;
+async function gpeso(muda){const a={...PS};muda();peso();if(await grava('peso',{...PS}))return true;for(const k in PS)delete PS[k];Object.assign(PS,a);peso();$('apeso').textContent=$('guardar').textContent;return false}
+$('fpeso').onsubmit=async e=>{e.preventDefault();const d=$('pd').value,k=+$('pk').value;if(await gpeso(()=>PS[d]=k))$('pk').value=''};
+$('undop').onclick=()=>gpeso(()=>delete PS[Object.keys(PS).sort().at(-1)]);
 function tudo(){topo();graficos();tabela()}
 function pesos(){const t=F.reduce((a,f)=>a+W[f.k],0);for(const f of F){$('w-'+f.k).value=W[f.k];$('o-'+f.k).textContent=t?Math.round(W[f.k]/t*100)+'%':'0%'}}
 

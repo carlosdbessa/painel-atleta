@@ -12,6 +12,11 @@ function validar(chave, v) {
     if ((max !== null && !num(max, 120, 230)) || (limiar !== null && !num(limiar, 90, 225)) || (max && limiar && limiar >= max)) return null;
     return { max, limiar };
   }
+  // Pesagens: { '2026-12-28': 82 }
+  if (chave === 'peso') {
+    const x = Object.entries(v);
+    return x.length <= 1500 && x.every(([d, k]) => /^\d{4}-\d\d-\d\d$/.test(d) && num(k, 40, 150)) ? Object.fromEntries(x) : null;
+  }
   // Dias do plano mudados por ti: { '2027-01-05': { km, t } }
   if (chave === 'plano') {
     const x = Object.entries(v);
