@@ -61,8 +61,8 @@ dialog label{display:block;margin-top:14px}dialog input{width:100%;min-height:44
 
 <section class="band"><div class="in two">
 <div><h2 id="tpeso"></h2><p class="dim" id="rpeso"></p><svg id="gpeso" height="230" role="img" aria-label="Peso registado e caminho até ao objetivo"></svg></div>
-<div><h2>Registar peso</h2><form id="fpeso" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0"><label>Dia<br><input id="pd" type="date" required></label><label>Quilos<br><input id="pk" type="number" inputmode="decimal" min="40" max="150" step="0.1" required></label><button class="p">Guardar</button></form>
-<p class="dim">De manhã, antes do pequeno-almoço, duas ou três vezes por semana. De um dia para o outro oscila um quilo ou mais: olha para a média, não para a pesagem.</p><p id="apeso" role="status" style="margin-top:12px"></p><button id="undop" style="margin-top:12px" hidden>Apagar a última pesagem</button></div>
+<div><h2>Registar peso</h2><form id="fpeso" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0"><label>Dia<span class="data"><span id="pdt" aria-hidden="true"></span><input id="pd" type="date" required></span></label><label>Quilos<br><input id="pk" type="number" inputmode="decimal" min="40" max="150" step="0.1" required></label><button class="p">Guardar</button></form>
+<p class="dim">Ao sábado de manhã, antes do pequeno-almoço e de correr. De um dia para o outro oscila um quilo ou mais: olha para a tendência de várias semanas, não para uma pesagem.</p><p id="apeso" role="status" style="margin-top:12px"></p><button id="undop" style="margin-top:12px" hidden>Apagar a última pesagem</button></div>
 </div></section>
 
 
@@ -102,7 +102,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--red)}#lista input
 .peso{display:grid;grid-template-columns:minmax(116px,1fr) minmax(90px,220px) 48px;gap:4px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .peso small{grid-column:1/-1}.peso input{width:100%;height:44px;accent-color:var(--red)}.peso output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 button{min-height:44px;padding:8px 18px;border:1px solid var(--ink);background:none;border-radius:6px;cursor:pointer}button.p{background:var(--ink);color:var(--bg)}
-summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}#fpeso #pd{width:170px}#ffc input,#fpeso input{width:120px;min-height:44px;padding:8px 12px;background:var(--bg);border:1px solid var(--dim);border-radius:6px}
+summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}.data{display:block;position:relative;width:140px;height:46px;border:1px solid var(--dim);border-radius:6px;background:var(--bg)}.data>span{position:absolute;inset:0;padding:10px 12px;font-variant-numeric:tabular-nums}#fpeso .data #pd{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.data:focus-within{outline:3px solid var(--blue);outline-offset:2px}#fpeso #pk,#fpeso button{height:46px}#ffc input,#fpeso input{width:120px;min-height:44px;padding:8px 12px;background:var(--bg);border:1px solid var(--dim);border-radius:6px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 8px;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}
 #dica{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:14px;max-width:230px}
 </style>
@@ -230,6 +230,8 @@ function peso(){const A=Object.entries(pesagens()).sort((a,b)=>a[0]<b[0]?-1:1),u
  +(A.length>1?`<path d="M${A.map(x=>X(x[0]).toFixed(1)+' '+Y(media(x[0])).toFixed(1)).join('L')}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`:'')+A.map(x=>`<circle cx="${X(x[0])}" cy="${Y(x[1])}" r="4" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(x[0])}" cy="${Y(x[1])}" r="12" fill="transparent" data-t="${curta(x[0])}: ${kg(x[1])}"/>`).join('')
  +[[P0.d,'start'],[P1.d,'middle'],[FIM,'end']].map(([d,a])=>`<text x="${X(d)}" y="${h-4}" text-anchor="${a}">${curta(d)}</text>`).join('')}
 $('pd').value=$('pd').max=HOJE;$('pd').min=P0.d;
+// O campo de data segue o idioma do browser, por isso mostramos nós o dia em dd/mm/aaaa.
+const mostraDia=()=>{$('pdt').textContent=($('pd').value||'').split('-').reverse().join('/')||'dd/mm/aaaa'};mostraDia();$('pd').oninput=$('pd').onchange=mostraDia;$('pd').onclick=()=>{try{$('pd').showPicker()}catch{}};
 async function gpeso(muda){const a={...PS};muda();peso();if(await grava('peso',{...PS}))return true;for(const k in PS)delete PS[k];Object.assign(PS,a);peso();$('apeso').textContent=$('guardar').textContent;return false}
 $('fpeso').onsubmit=async e=>{e.preventDefault();const d=$('pd').value,k=+$('pk').value;if(await gpeso(()=>PS[d]=k))$('pk').value=''};
 $('undop').onclick=()=>gpeso(()=>delete PS[Object.keys(PS).sort().at(-1)]);
