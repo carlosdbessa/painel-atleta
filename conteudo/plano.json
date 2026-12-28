@@ -1250,11 +1250,11 @@
   "ini": "2027-07-19",
   "fase": "Específico",
   "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
-  "km": 128,
+  "km": 124,
   "dias": [
    {
     "tipo": "facil",
-    "km": 15,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1264,7 +1264,7 @@
    },
    {
     "tipo": "facil",
-    "km": 22,
+    "km": 21,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1274,12 +1274,12 @@
    },
    {
     "tipo": "facil",
-    "km": 15,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 15,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1422,11 +1422,11 @@
   "ini": "2027-08-16",
   "fase": "Específico",
   "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
-  "km": 130,
+  "km": 126,
   "dias": [
    {
     "tipo": "facil",
-    "km": 15,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1436,7 +1436,7 @@
    },
    {
     "tipo": "facil",
-    "km": 22,
+    "km": 21,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1446,13 +1446,13 @@
    },
    {
     "tipo": "facil",
-    "km": 15,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 15,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
