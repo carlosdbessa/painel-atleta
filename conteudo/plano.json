@@ -2,8 +2,8 @@
  {
   "ini": "2026-12-28",
   "fase": "Regresso",
-  "nota": "Voltar a correr quase todos os dias sem forçar. Só corrida fácil, retas e subidas curtas.",
-  "km": 32,
+  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
+  "km": 47,
   "dias": [
    {
     "tipo": "facil",
@@ -11,6 +11,21 @@
     "t": "Corrida fácil"
    },
    {
+    "tipo": "facil",
+    "km": 6,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 8,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 5,
+    "t": "Fácil, com 6 retas de 20 s no fim"
+   },
+   {
     "tipo": "descanso",
     "km": 0,
     "t": "Descanso"
@@ -19,25 +34,10 @@
     "tipo": "facil",
     "km": 6,
     "t": "Corrida fácil"
-   },
-   {
-    "tipo": "descanso",
-    "km": 0,
-    "t": "Descanso"
-   },
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "descanso",
-    "km": 0,
-    "t": "Descanso"
    },
    {
     "tipo": "longo",
-    "km": 9,
+    "km": 11,
     "t": "Longo, fácil"
    }
   ]
@@ -45,62 +45,9 @@
  {
   "ini": "2027-01-04",
   "fase": "Regresso",
-  "nota": "Voltar a correr quase todos os dias sem forçar. Só corrida fácil, retas e subidas curtas.",
-  "km": 38,
+  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
+  "km": 55,
   "dias": [
-   {
-    "tipo": "facil",
-    "km": 4,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 7,
-    "t": "Fácil, com 6 retas de 20 s no fim"
-   },
-   {
-    "tipo": "descanso",
-    "km": 0,
-    "t": "Descanso"
-   },
-   {
-    "tipo": "facil",
-    "km": 4,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 11,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-01-11",
-  "fase": "Regresso",
-  "nota": "Voltar a correr quase todos os dias sem forçar. Só corrida fácil, retas e subidas curtas.",
-  "km": 44,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 5,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 7,
-    "t": "Corrida fácil"
-   },
    {
     "tipo": "facil",
     "km": 7,
@@ -112,84 +59,8 @@
     "t": "Fácil, com 6 retas de 20 s no fim"
    },
    {
-    "tipo": "descanso",
-    "km": 0,
-    "t": "Descanso"
-   },
-   {
     "tipo": "facil",
-    "km": 4,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 13,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-01-18",
-  "fase": "Regresso",
-  "nota": "Voltar a correr quase todos os dias sem forçar. Só corrida fácil, retas e subidas curtas.",
-  "km": 36,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 3,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 7,
-    "t": "Fácil, com 6 retas de 20 s no fim"
-   },
-   {
-    "tipo": "descanso",
-    "km": 0,
-    "t": "Descanso"
-   },
-   {
-    "tipo": "facil",
-    "km": 3,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
     "km": 11,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-01-25",
-  "fase": "Regresso",
-  "nota": "Voltar a correr quase todos os dias sem forçar. Só corrida fácil, retas e subidas curtas.",
-  "km": 50,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 5,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 8,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
     "t": "Corrida fácil"
    },
    {
@@ -204,68 +75,25 @@
    },
    {
     "tipo": "facil",
-    "km": 5,
+    "km": 7,
     "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
-    "km": 14,
+    "km": 13,
     "t": "Longo, fácil"
    }
   ]
  },
  {
-  "ini": "2027-02-01",
+  "ini": "2027-01-11",
   "fase": "Regresso",
-  "nota": "Voltar a correr quase todos os dias sem forçar. Só corrida fácil, retas e subidas curtas.",
-  "km": 56,
+  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
+  "km": 63,
   "dias": [
    {
     "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Fácil, com 6 retas de 20 s no fim"
-   },
-   {
-    "tipo": "facil",
-    "km": 10,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 9,
-    "t": "10 × 45 s em subida, a descer a trote"
-   },
-   {
-    "tipo": "descanso",
-    "km": 0,
-    "t": "Descanso"
-   },
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 16,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-02-08",
-  "fase": "Base",
-  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
-  "km": 60,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 5,
+    "km": 8,
     "t": "Corrida fácil"
    },
    {
@@ -275,50 +103,7 @@
    },
    {
     "tipo": "facil",
-    "km": 8,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 10,
-    "t": "Fácil, com 6 retas de 20 s no fim"
-   },
-   {
-    "tipo": "facil",
-    "km": 5,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 5,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 17,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-02-15",
-  "fase": "Base",
-  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
-  "km": 66,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 11,
-    "t": "3 × 8 min a 3:45–3:40, 2 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -327,99 +112,13 @@
     "t": "10 × 45 s em subida, a descer a trote"
    },
    {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 18,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-02-22",
-  "fase": "Base",
-  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
-  "km": 72,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 12,
-    "t": "5 × 5 min a 3:40, 90 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 11,
-    "t": "12 × 1 min rápido, 1 min lento"
-   },
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 20,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-03-01",
-  "fase": "Base",
-  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
-  "km": 56,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 5,
-    "t": "Corrida fácil"
+    "tipo": "descanso",
+    "km": 0,
+    "t": "Descanso"
    },
    {
     "tipo": "facil",
     "km": 8,
-    "t": "Fácil, com 6 retas de 20 s no fim"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 9,
-    "t": "6 × 1 min rápido, 1 min lento"
-   },
-   {
-    "tipo": "facil",
-    "km": 5,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 5,
     "t": "Corrida fácil"
    },
    {
@@ -430,14 +129,143 @@
   ]
  },
  {
-  "ini": "2027-03-08",
-  "fase": "Base",
-  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
-  "km": 76,
+  "ini": "2027-01-18",
+  "fase": "Regresso",
+  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
+  "km": 54,
   "dias": [
    {
     "tipo": "facil",
-    "km": 6,
+    "km": 7,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 8,
+    "t": "Fácil, com 6 retas de 20 s no fim"
+   },
+   {
+    "tipo": "facil",
+    "km": 10,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 9,
+    "t": "6 × 1 min rápido, 1 min lento"
+   },
+   {
+    "tipo": "descanso",
+    "km": 0,
+    "t": "Descanso"
+   },
+   {
+    "tipo": "facil",
+    "km": 7,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 13,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-01-25",
+  "fase": "Regresso",
+  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
+  "km": 70,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 9,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 11,
+    "t": "3 × 8 min a 3:45–3:40, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 11,
+    "t": "12 × 1 min rápido, 1 min lento"
+   },
+   {
+    "tipo": "descanso",
+    "km": 0,
+    "t": "Descanso"
+   },
+   {
+    "tipo": "facil",
+    "km": 9,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 17,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-02-01",
+  "fase": "Regresso",
+  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
+  "km": 78,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 12,
+    "t": "5 × 5 min a 3:40, 90 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 15,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 11,
+    "t": "10 × 45 s em subida, a descer a trote"
+   },
+   {
+    "tipo": "descanso",
+    "km": 0,
+    "t": "Descanso"
+   },
+   {
+    "tipo": "facil",
+    "km": 10,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 19,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-02-08",
+  "fase": "Base",
+  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
+  "km": 84,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -447,22 +275,22 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
+    "km": 16,
+    "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
     "tipo": "qualidade",
     "km": 12,
-    "t": "12 × 45 s em subida, a descer a trote"
+    "t": "8 × 2 min a 3:25, 90 s a trote"
+   },
+   {
+    "tipo": "descanso",
+    "km": 0,
+    "t": "Descanso"
    },
    {
     "tipo": "facil",
-    "km": 6,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 7,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -473,39 +301,82 @@
   ]
  },
  {
-  "ini": "2027-03-15",
+  "ini": "2027-02-15",
   "fase": "Base",
   "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
-  "km": 82,
+  "km": 68,
   "dias": [
    {
     "tipo": "facil",
-    "km": 7,
+    "km": 9,
     "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
-    "km": 13,
-    "t": "3 × 10 min a 3:38–3:33, 2 min a trote"
+    "km": 10,
+    "t": "6 × 1 min rápido, 1 min lento"
    },
    {
     "tipo": "facil",
     "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 10,
+    "t": "Fácil, com 6 retas de 20 s no fim"
+   },
+   {
+    "tipo": "descanso",
+    "km": 0,
+    "t": "Descanso"
+   },
+   {
+    "tipo": "facil",
+    "km": 9,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 17,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-02-22",
+  "fase": "Base",
+  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
+  "km": 90,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 9,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 14,
+    "t": "3 × 10 min a 3:38–3:33, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
     "km": 12,
-    "t": "8 × 2 min a 3:25, 90 s a trote"
+    "t": "12 × 45 s em subida, a descer a trote"
    },
    {
     "tipo": "facil",
-    "km": 7,
+    "km": 9,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 8,
+    "km": 9,
     "t": "Corrida fácil"
    },
    {
@@ -516,14 +387,14 @@
   ]
  },
  {
-  "ini": "2027-03-22",
+  "ini": "2027-03-01",
   "fase": "Base",
   "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
-  "km": 88,
+  "km": 96,
   "dias": [
    {
     "tipo": "facil",
-    "km": 8,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -533,7 +404,7 @@
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -543,141 +414,12 @@
    },
    {
     "tipo": "facil",
-    "km": 8,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 23,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-03-29",
-  "fase": "Base",
-  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
-  "km": 66,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 7,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 9,
-    "t": "6 × 1 min rápido, 1 min lento"
-   },
-   {
-    "tipo": "facil",
-    "km": 12,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 8,
-    "t": "Fácil, com 6 retas de 20 s no fim"
-   },
-   {
-    "tipo": "facil",
-    "km": 7,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 8,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "teste",
-    "km": 15,
-    "t": "Teste de 10 km. Referência: 35:00"
-   }
-  ]
- },
- {
-  "ini": "2027-04-05",
-  "fase": "Limiar",
-  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
-  "km": 88,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 8,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 14,
-    "t": "5 × 1600 m a 3:32, 90 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 13,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 13,
-    "t": "12 × 400 m a 3:12, 60 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 8,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 23,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-04-12",
-  "fase": "Limiar",
-  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
-  "km": 92,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 15,
-    "t": "4 × 2 km a 3:30, 90 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 13,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 13,
-    "t": "8 × 600 m a 3:12, 90 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -688,267 +430,9 @@
   ]
  },
  {
-  "ini": "2027-04-19",
-  "fase": "Limiar",
-  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
-  "km": 96,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 15,
-    "t": "3 × 3 km a 3:30, 2 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 15,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 14,
-    "t": "6 × 800 m a 3:12, 2 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 25,
-    "t": "Longo, com os últimos 5 km a 3:50"
-   }
-  ]
- },
- {
-  "ini": "2027-04-26",
-  "fase": "Limiar",
-  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
-  "km": 72,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 7,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 10,
-    "t": "4 × 1 km a 3:30, 90 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 12,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 10,
-    "t": "Fácil, com 6 retas de 20 s no fim"
-   },
-   {
-    "tipo": "facil",
-    "km": 7,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 7,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 19,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-05-03",
-  "fase": "Limiar",
-  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
-  "km": 98,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 16,
-    "t": "2 × 5 km a 3:30, 3 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 15,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 14,
-    "t": "10 × 400 m a 3:08, 60 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 26,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-05-10",
-  "fase": "Limiar",
-  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
-  "km": 102,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 10,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 16,
-    "t": "5 × 2 km a 3:28, 90 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 14,
-    "t": "6 × 1 km a 3:14, 2 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 10,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 10,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 26,
-    "t": "Longo, com 8 km a 3:45 no fim"
-   }
-  ]
- },
- {
-  "ini": "2027-05-17",
-  "fase": "Limiar",
-  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
-  "km": 106,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 10,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 17,
-    "t": "3 × 4 km a 3:27, 2 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 17,
-    "t": "Corrida fácil, se quiseres em duas partes"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 14,
-    "t": "5 × 1200 m a 3:14, 2 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 10,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 27,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-05-24",
-  "fase": "Limiar",
-  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
-  "km": 78,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 10,
-    "t": "6 × 400 m a 3:12, 90 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Fácil, com 6 retas de 20 s no fim"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 10,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "teste",
-    "km": 15,
-    "t": "Prova ou teste de 10 km. Referência: 33:50"
-   }
-  ]
- },
- {
-  "ini": "2027-05-31",
-  "fase": "Velocidade",
-  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
+  "ini": "2027-03-08",
+  "fase": "Base",
+  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
   "km": 100,
   "dias": [
    {
@@ -958,8 +442,8 @@
    },
    {
     "tipo": "qualidade",
-    "km": 14,
-    "t": "6 × 1 km a 3:10, 2 min a trote"
+    "km": 15,
+    "t": "2 × 15 min a 3:36–3:31, 3 min a trote"
    },
    {
     "tipo": "facil",
@@ -968,8 +452,8 @@
    },
    {
     "tipo": "qualidade",
-    "km": 15,
-    "t": "6 km seguidos a 3:27"
+    "km": 13,
+    "t": "10 × 400 m a 3:12, 60 s a trote"
    },
    {
     "tipo": "facil",
@@ -978,7 +462,7 @@
    },
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -989,96 +473,10 @@
   ]
  },
  {
-  "ini": "2027-06-07",
-  "fase": "Velocidade",
-  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
-  "km": 106,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 15,
-    "t": "5 × 1200 m a 3:08, 2 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 17,
-    "t": "Corrida fácil, se quiseres em duas partes"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 15,
-    "t": "3 × 3 km a 3:25, 2 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 26,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-06-14",
-  "fase": "Velocidade",
-  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
-  "km": 110,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 15,
-    "t": "12 × 400 m a 3:02, 60 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 19,
-    "t": "Corrida fácil, se quiseres em duas partes"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 16,
-    "t": "8 km seguidos a 3:27"
-   },
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 12,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 26,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-06-21",
-  "fase": "Velocidade",
-  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
-  "km": 82,
+  "ini": "2027-03-15",
+  "fase": "Base",
+  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
+  "km": 80,
   "dias": [
    {
     "tipo": "facil",
@@ -1087,8 +485,8 @@
    },
    {
     "tipo": "qualidade",
-    "km": 11,
-    "t": "8 × 300 m rápidos e soltos, 90 s a trote"
+    "km": 10,
+    "t": "4 × 1 km a 3:32, 90 s a trote"
    },
    {
     "tipo": "facil",
@@ -1096,9 +494,9 @@
     "t": "Corrida fácil"
    },
    {
-    "tipo": "qualidade",
-    "km": 11,
-    "t": "3 × 2 km a 3:25, 90 s a trote"
+    "tipo": "facil",
+    "km": 10,
+    "t": "Fácil, com 6 retas de 20 s no fim"
    },
    {
     "tipo": "facil",
@@ -1118,10 +516,10 @@
   ]
  },
  {
-  "ini": "2027-06-28",
-  "fase": "Velocidade",
-  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
-  "km": 108,
+  "ini": "2027-03-22",
+  "fase": "Base",
+  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
+  "km": 104,
   "dias": [
    {
     "tipo": "facil",
@@ -1131,107 +529,150 @@
    {
     "tipo": "qualidade",
     "km": 15,
-    "t": "6 × 1 km a 3:06, 2 min a trote"
+    "t": "5 × 1600 m a 3:32, 90 s a trote"
    },
    {
     "tipo": "facil",
-    "km": 17,
-    "t": "Corrida fácil, se quiseres em duas partes"
-   },
-   {
-    "tipo": "qualidade",
     "km": 16,
-    "t": "4 × 2,5 km a 3:23, 2 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 27,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-07-05",
-  "fase": "Velocidade",
-  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
-  "km": 112,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 16,
-    "t": "5 × 1600 m a 3:10, 2 min 30 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 18,
-    "t": "Corrida fácil, se quiseres em duas partes"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 16,
-    "t": "2 × 5 km a 3:24, 3 min a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
-    "km": 12,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "longo",
-    "km": 28,
-    "t": "Longo, fácil"
-   }
-  ]
- },
- {
-  "ini": "2027-07-12",
-  "fase": "Específico",
-  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
-  "km": 112,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 12,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 17,
-    "t": "5 × 2 km a 3:19, 90 s a trote"
-   },
-   {
-    "tipo": "facil",
-    "km": 18,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
     "tipo": "qualidade",
     "km": 14,
-    "t": "10 × 400 m a 3:02, 60 s a trote"
+    "t": "6 × 800 m a 3:14, 2 min a trote"
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 26,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-03-29",
+  "fase": "Base",
+  "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
+  "km": 82,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 10,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 10,
+    "t": "6 × 1 min rápido, 1 min lento"
+   },
+   {
+    "tipo": "facil",
+    "km": 16,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "facil",
+    "km": 9,
+    "t": "Fácil, com 6 retas de 20 s no fim"
+   },
+   {
+    "tipo": "facil",
+    "km": 10,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "teste",
+    "km": 16,
+    "t": "Teste de 10 km. Referência: 34:30"
+   }
+  ]
+ },
+ {
+  "ini": "2027-04-05",
+  "fase": "Limiar",
+  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
+  "km": 104,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 15,
+    "t": "4 × 2 km a 3:30, 90 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 16,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 14,
+    "t": "12 × 400 m a 3:10, 60 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 26,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-04-12",
+  "fase": "Limiar",
+  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
+  "km": 108,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 16,
+    "t": "3 × 3 km a 3:30, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 17,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 14,
+    "t": "8 × 600 m a 3:10, 90 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -1242,25 +683,25 @@
    {
     "tipo": "longo",
     "km": 27,
-    "t": "Longo, com 3 × 3 km a 3:35 pelo meio"
+    "t": "Longo, fácil"
    }
   ]
  },
  {
-  "ini": "2027-07-19",
-  "fase": "Específico",
-  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
-  "km": 116,
+  "ini": "2027-04-19",
+  "fase": "Limiar",
+  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
+  "km": 112,
   "dias": [
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
-    "km": 18,
-    "t": "4 × 3 km a 3:20, 2 min a trote"
+    "km": 16,
+    "t": "2 × 5 km a 3:30, 3 min a trote"
    },
    {
     "tipo": "facil",
@@ -1269,46 +710,46 @@
    },
    {
     "tipo": "qualidade",
-    "km": 14,
-    "t": "6 × 800 m a 3:06, 2 min a trote"
+    "km": 15,
+    "t": "6 × 800 m a 3:10, 2 min a trote"
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
     "km": 28,
-    "t": "Longo, fácil"
+    "t": "Longo, com os últimos 5 km a 3:50"
    }
   ]
  },
  {
-  "ini": "2027-07-26",
-  "fase": "Específico",
-  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
+  "ini": "2027-04-26",
+  "fase": "Limiar",
+  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
   "km": 88,
   "dias": [
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
-    "km": 12,
-    "t": "3 × 2 km a 3:19, 2 min a trote"
+    "km": 11,
+    "t": "4 × 1 km a 3:28, 90 s a trote"
    },
    {
     "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 15,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
@@ -1317,7 +758,7 @@
    },
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -1333,10 +774,139 @@
   ]
  },
  {
-  "ini": "2027-08-02",
-  "fase": "Específico",
-  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
-  "km": 92,
+  "ini": "2027-05-03",
+  "fase": "Limiar",
+  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
+  "km": 114,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 17,
+    "t": "5 × 2 km a 3:28, 90 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 18,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 15,
+    "t": "10 × 400 m a 3:06, 60 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 28,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-05-10",
+  "fase": "Limiar",
+  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
+  "km": 118,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 17,
+    "t": "3 × 4 km a 3:27, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 20,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 15,
+    "t": "6 × 1 km a 3:13, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 29,
+    "t": "Longo, com 8 km a 3:45 no fim"
+   }
+  ]
+ },
+ {
+  "ini": "2027-05-17",
+  "fase": "Limiar",
+  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
+  "km": 120,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 18,
+    "t": "2 × 6 km a 3:27, 3 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 19,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 15,
+    "t": "5 × 1200 m a 3:13, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 29,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-05-24",
+  "fase": "Limiar",
+  "nota": "O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.",
+  "km": 88,
   "dias": [
    {
     "tipo": "facil",
@@ -1345,12 +915,12 @@
    },
    {
     "tipo": "qualidade",
-    "km": 13,
-    "t": "6 × 1 km a 3:14, 90 s a trote"
+    "km": 11,
+    "t": "6 × 400 m a 3:12, 90 s a trote"
    },
    {
     "tipo": "facil",
-    "km": 19,
+    "km": 17,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1365,21 +935,21 @@
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
     "tipo": "teste",
-    "km": 16,
-    "t": "Prova ou teste de 10 km. Referência: 32:45"
+    "km": 17,
+    "t": "Prova ou teste de 10 km. Referência: 33:30"
    }
   ]
  },
  {
-  "ini": "2027-08-09",
-  "fase": "Específico",
-  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
-  "km": 116,
+  "ini": "2027-05-31",
+  "fase": "Velocidade",
+  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
+  "km": 112,
   "dias": [
    {
     "tipo": "facil",
@@ -1388,8 +958,8 @@
    },
    {
     "tipo": "qualidade",
-    "km": 18,
-    "t": "3 × 4 km a 3:19, 2 min a trote"
+    "km": 14,
+    "t": "6 × 1 km a 3:10, 2 min a trote"
    },
    {
     "tipo": "facil",
@@ -1398,8 +968,8 @@
    },
    {
     "tipo": "qualidade",
-    "km": 14,
-    "t": "12 × 400 m a 3:04, 60 s a trote"
+    "km": 15,
+    "t": "6 km seguidos a 3:27"
    },
    {
     "tipo": "facil",
@@ -1413,16 +983,16 @@
    },
    {
     "tipo": "longo",
-    "km": 28,
-    "t": "Longo, com 10 km a 3:35"
+    "km": 27,
+    "t": "Longo, fácil"
    }
   ]
  },
  {
-  "ini": "2027-08-16",
-  "fase": "Específico",
-  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
-  "km": 120,
+  "ini": "2027-06-07",
+  "fase": "Velocidade",
+  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
+  "km": 118,
   "dias": [
    {
     "tipo": "facil",
@@ -1431,18 +1001,18 @@
    },
    {
     "tipo": "qualidade",
-    "km": 18,
-    "t": "3 × 5 km a 3:20, 3 min a trote"
+    "km": 15,
+    "t": "5 × 1200 m a 3:08, 2 min a trote"
    },
    {
     "tipo": "facil",
-    "km": 19,
+    "km": 20,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
     "tipo": "qualidade",
     "km": 15,
-    "t": "6 × 1 km a 3:10, 2 min a trote"
+    "t": "3 × 3 km a 3:25, 2 min a trote"
    },
    {
     "tipo": "facil",
@@ -1462,10 +1032,53 @@
   ]
  },
  {
-  "ini": "2027-08-23",
-  "fase": "Específico",
-  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
-  "km": 108,
+  "ini": "2027-06-14",
+  "fase": "Velocidade",
+  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
+  "km": 122,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 15,
+    "t": "12 × 400 m a 3:02, 60 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 21,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 16,
+    "t": "8 km seguidos a 3:27"
+   },
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 28,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-06-21",
+  "fase": "Velocidade",
+  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
+  "km": 94,
   "dias": [
    {
     "tipo": "facil",
@@ -1474,18 +1087,18 @@
    },
    {
     "tipo": "qualidade",
-    "km": 18,
-    "t": "2 × 6 km a 3:19, 3 min a trote"
+    "km": 11,
+    "t": "8 × 300 m rápidos e soltos, 90 s a trote"
    },
    {
     "tipo": "facil",
-    "km": 17,
+    "km": 16,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
     "tipo": "qualidade",
-    "km": 14,
-    "t": "8 × 400 m a 3:04, 60 s a trote"
+    "km": 12,
+    "t": "3 × 2 km a 3:25, 90 s a trote"
    },
    {
     "tipo": "facil",
@@ -1499,7 +1112,394 @@
    },
    {
     "tipo": "longo",
-    "km": 26,
+    "km": 22,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-06-28",
+  "fase": "Velocidade",
+  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
+  "km": 120,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 15,
+    "t": "6 × 1 km a 3:06, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 21,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 16,
+    "t": "4 × 2,5 km a 3:23, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 28,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-07-05",
+  "fase": "Velocidade",
+  "nota": "Tornar 3:19 confortável, com séries mais rápidas do que a prova.",
+  "km": 124,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 16,
+    "t": "5 × 1600 m a 3:10, 2 min 30 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 21,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 16,
+    "t": "2 × 5 km a 3:24, 3 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 29,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-07-12",
+  "fase": "Específico",
+  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
+  "km": 124,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 17,
+    "t": "5 × 2 km a 3:19, 90 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 22,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 14,
+    "t": "10 × 400 m a 3:02, 60 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 15,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 28,
+    "t": "Longo, com 3 × 3 km a 3:35 pelo meio"
+   }
+  ]
+ },
+ {
+  "ini": "2027-07-19",
+  "fase": "Específico",
+  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
+  "km": 128,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 15,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 18,
+    "t": "4 × 3 km a 3:20, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 22,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 14,
+    "t": "6 × 800 m a 3:06, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 15,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 15,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 29,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-07-26",
+  "fase": "Específico",
+  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
+  "km": 98,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 13,
+    "t": "3 × 2 km a 3:19, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 17,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Fácil, com 6 retas de 20 s no fim"
+   },
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 23,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-08-02",
+  "fase": "Específico",
+  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
+  "km": 102,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 13,
+    "t": "6 × 1 km a 3:14, 90 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 21,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Fácil, com 6 retas de 20 s no fim"
+   },
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "teste",
+    "km": 17,
+    "t": "Prova ou teste de 10 km. Referência: 32:45"
+   }
+  ]
+ },
+ {
+  "ini": "2027-08-09",
+  "fase": "Específico",
+  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
+  "km": 126,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 18,
+    "t": "3 × 4 km a 3:19, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 21,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 15,
+    "t": "12 × 400 m a 3:04, 60 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 14,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 15,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 29,
+    "t": "Longo, com 10 km a 3:35"
+   }
+  ]
+ },
+ {
+  "ini": "2027-08-16",
+  "fase": "Específico",
+  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
+  "km": 130,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 15,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 18,
+    "t": "3 × 5 km a 3:20, 3 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 22,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 15,
+    "t": "6 × 1 km a 3:10, 2 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 15,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 16,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "longo",
+    "km": 29,
+    "t": "Longo, fácil"
+   }
+  ]
+ },
+ {
+  "ini": "2027-08-23",
+  "fase": "Específico",
+  "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
+  "km": 116,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 18,
+    "t": "2 × 6 km a 3:19, 3 min a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 20,
+    "t": "Corrida fácil, se quiseres em duas partes"
+   },
+   {
+    "tipo": "qualidade",
+    "km": 14,
+    "t": "8 × 400 m a 3:04, 60 s a trote"
+   },
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 13,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "longo",
+    "km": 27,
     "t": "Longo, com 12 km a 3:32"
    }
   ]
@@ -1508,11 +1508,11 @@
   "ini": "2027-08-30",
   "fase": "Específico",
   "nota": "Treinar ao ritmo de 1h10, em blocos cada vez mais longos.",
-  "km": 96,
+  "km": 100,
   "dias": [
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -1532,17 +1532,17 @@
    },
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
-    "km": 22,
+    "km": 23,
     "t": "Longo, fácil"
    }
   ]
@@ -1551,11 +1551,11 @@
   "ini": "2027-09-06",
   "fase": "Redução",
   "nota": "Menos quilómetros, mantendo um pouco de ritmo. Chegar fresco.",
-  "km": 74,
+  "km": 78,
   "dias": [
    {
     "tipo": "facil",
-    "km": 7,
+    "km": 8,
     "t": "Corrida fácil"
    },
    {
@@ -1575,17 +1575,17 @@
    },
    {
     "tipo": "facil",
-    "km": 7,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "facil",
     "km": 8,
     "t": "Corrida fácil"
    },
    {
+    "tipo": "facil",
+    "km": 9,
+    "t": "Corrida fácil"
+   },
+   {
     "tipo": "longo",
-    "km": 16,
+    "km": 17,
     "t": "Longo, fácil"
    }
   ]
