@@ -4,7 +4,7 @@ Next.js no Vercel, base de dados no Supabase, dados da API pessoal da Garmin (s�
 
 ## Pôr no ar
 
-1. **Supabase**: cria um projeto novo (região UE). Em SQL Editor, cola e corre `supabase/schema.sql`.
+1. **Supabase**: cria um projeto novo (região UE) ou usa um que já tenhas. As tabelas começam por `painel_` e não mexem nas outras. Em SQL Editor, cola e corre `supabase/schema.sql`.
    Em Settings > API Keys, copia o URL do projeto e uma chave secreta (`sb_secret_...`).
 2. **GitHub**: cria um repositório **privado** `painel-atleta` e, nesta pasta:
 
