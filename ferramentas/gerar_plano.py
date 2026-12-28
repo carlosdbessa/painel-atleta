@@ -1,96 +1,108 @@
-"""Gera conteudo/plano.json. Muda aqui o plano e corre: python3 ferramentas/gerar_plano.py"""
+"""Gera conteudo/plano.json. Muda aqui o plano e corre: python3 ferramentas/gerar_plano.py
+
+Cada linha é uma semana, de segunda a domingo. Cada dia é (km, texto); o tipo sai do texto.
+Segunda fácil, terça ritmo, quarta séries, quinta fácil + mobilidade, sexta mais solta, sábado séries, domingo longo.
+"""
 import json
 from datetime import date, timedelta
 from pathlib import Path
 
-MINIMO = 10  # km de cada corrida, exceto na semana da prova
-R = '6 retas de 20 s no fim'
+INICIO, PROVA, MINIMO = date(2026, 12, 28), date(2027, 9, 19), 10
 FASES = [
-    ('Regresso', 6, '6 dias por semana, sempre com 10 km ou mais. Duas semanas só de corrida fácil, depois subidas e ritmo.'),
-    ('Base', 8, 'Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.'),
-    ('Limiar', 8, 'O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.'),
-    ('Velocidade', 6, 'Tornar 3:19 confortável, com séries mais rápidas do que a prova.'),
-    ('Específico', 8, 'Treinar ao ritmo de 1h10, em blocos cada vez mais longos.'),
+    ('Regresso', 6, 'Voltar a habituar pernas e tendões. As séries entram na terceira semana e o ritmo na quinta.'),
+    ('Base', 8, 'A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.'),
+    ('Limiar', 8, 'O motor da meia maratona: quartas longas a ritmo controlado. Fecha com um 10 km.'),
+    ('Velocidade', 6, 'Tornar 3:19 confortável. As séries rápidas passam para quarta, o limiar para sábado.'),
+    ('Específico', 8, 'Quartas ao ritmo de 1h10, em blocos cada vez mais longos.'),
     ('Redução', 2, 'Menos quilómetros, mantendo um pouco de ritmo. Chegar fresco.'),
 ]
-# total, (terça km, texto), (quinta km, texto), domingo km, texto do domingo. Texto None = corrida fácil.
+F, O, L = 'Corrida fácil', 'Descanso', 'Longo, fácil'
+R = 'Fácil, com 6 retas de 20 s no fim'
+LAC = 'Teste de lactato'
+SEX = lambda km, p: f'Solta, com os últimos {km} km a {p}'
+RIT = lambda km, p: f'Ritmo: {km} km seguidos a {p}'
 S = [
-    None,
-    (66, (10, None), (10, 'Fácil, com ' + R), 14, None),
-    (70, (10, '10 × 1 min rápido, 1 min lento'), (10, '8 × 30 s em subida, a descer a trote'), 16, None),
-    (62, (10, 'Fácil, com ' + R), (10, '6 × 1 min rápido, 1 min lento'), 12, None),
-    (75, (11, '3 × 8 min a 3:45–3:40, 2 min a trote'), (11, '12 × 1 min rápido, 1 min lento'), 18, None),
-    (80, (12, '5 × 5 min a 3:40, 90 s a trote'), (11, '10 × 45 s em subida, a descer a trote'), 20, None),
-    (84, (13, '4 × 8 min a 3:40–3:35, 2 min a trote'), (12, '8 × 2 min a 3:25, 90 s a trote'), 21, None),
-    (70, (10, '6 × 1 min rápido, 1 min lento'), (10, 'Fácil, com ' + R), 17, None),
-    (90, (14, '3 × 10 min a 3:38–3:33, 2 min a trote'), (12, '12 × 45 s em subida, a descer a trote'), 22, None),
-    (96, (14, '25 min seguidos a 3:38–3:33'), (13, '6 × 3 min a 3:22, 2 min a trote'), 24, None),
-    (100, (15, '2 × 15 min a 3:36–3:31, 3 min a trote'), (13, '10 × 400 m a 3:12, 60 s a trote'), 25, None),
-    (80, (10, '4 × 1 km a 3:32, 90 s a trote'), (10, 'Fácil, com ' + R), 20, None),
-    (104, (15, '5 × 1600 m a 3:32, 90 s a trote'), (14, '6 × 800 m a 3:14, 2 min a trote'), 26, None),
-    (82, (10, '6 × 1 min rápido, 1 min lento'), (10, 'Fácil, com ' + R), 16, 'Teste de 10 km. Referência: 34:30'),
-    (104, (15, '4 × 2 km a 3:30, 90 s a trote'), (14, '12 × 400 m a 3:10, 60 s a trote'), 26, None),
-    (108, (16, '3 × 3 km a 3:30, 2 min a trote'), (14, '8 × 600 m a 3:10, 90 s a trote'), 27, None),
-    (112, (16, '2 × 5 km a 3:30, 3 min a trote'), (15, '6 × 800 m a 3:10, 2 min a trote'), 28, 'Longo, com os últimos 5 km a 3:50'),
-    (88, (11, '4 × 1 km a 3:28, 90 s a trote'), (11, 'Fácil, com ' + R), 21, None),
-    (114, (17, '5 × 2 km a 3:28, 90 s a trote'), (15, '10 × 400 m a 3:06, 60 s a trote'), 28, None),
-    (118, (17, '3 × 4 km a 3:27, 2 min a trote'), (15, '6 × 1 km a 3:13, 2 min a trote'), 29, 'Longo, com 8 km a 3:45 no fim'),
-    (120, (18, '2 × 6 km a 3:27, 3 min a trote'), (15, '5 × 1200 m a 3:13, 2 min a trote'), 29, None),
-    (88, (11, '6 × 400 m a 3:12, 90 s a trote'), (10, 'Fácil, com ' + R), 17, 'Prova ou teste de 10 km. Referência: 33:30'),
-    (112, (14, '6 × 1 km a 3:10, 2 min a trote'), (15, '6 km seguidos a 3:27'), 27, None),
-    (118, (15, '5 × 1200 m a 3:08, 2 min a trote'), (15, '3 × 3 km a 3:25, 2 min a trote'), 28, None),
-    (122, (15, '12 × 400 m a 3:02, 60 s a trote'), (16, '8 km seguidos a 3:27'), 28, None),
-    (94, (11, '8 × 300 m rápidos e soltos, 90 s a trote'), (12, '3 × 2 km a 3:25, 90 s a trote'), 22, None),
-    (120, (15, '6 × 1 km a 3:06, 2 min a trote'), (16, '4 × 2,5 km a 3:23, 2 min a trote'), 28, None),
-    (124, (16, '5 × 1600 m a 3:10, 2 min 30 s a trote'), (16, '2 × 5 km a 3:24, 3 min a trote'), 29, None),
-    (124, (17, '5 × 2 km a 3:19, 90 s a trote'), (14, '10 × 400 m a 3:02, 60 s a trote'), 28, 'Longo, com 3 × 3 km a 3:35 pelo meio'),
-    (124, (18, '4 × 3 km a 3:20, 2 min a trote'), (14, '6 × 800 m a 3:06, 2 min a trote'), 29, None),
-    (98, (13, '3 × 2 km a 3:19, 2 min a trote'), (12, 'Fácil, com ' + R), 23, None),
-    (102, (13, '6 × 1 km a 3:14, 90 s a trote'), (11, 'Fácil, com ' + R), 17, 'Prova ou teste de 10 km. Referência: 32:45'),
-    (126, (18, '3 × 4 km a 3:19, 2 min a trote'), (15, '12 × 400 m a 3:04, 60 s a trote'), 29, 'Longo, com 10 km a 3:35'),
-    (126, (18, '3 × 5 km a 3:20, 3 min a trote'), (15, '6 × 1 km a 3:10, 2 min a trote'), 29, None),
-    (116, (18, '2 × 6 km a 3:19, 3 min a trote'), (14, '8 × 400 m a 3:04, 60 s a trote'), 27, 'Longo, com 12 km a 3:32'),
-    (100, (16, '8 km seguidos a 3:20'), (12, '8 × 400 m a 3:06, 60 s a trote'), 23, None),
-    (78, (13, '3 × 2 km a 3:19, 2 min a trote'), (10, '6 × 400 m a 3:08, 90 s a trote'), 17, None),
-    None,
+    # Regresso
+    [(11, F), (10, F), (10, F), (10, F), (0, O), (10, R), (12, L)],
+    [(10, F), (10, F), (12, R), (10, F), (0, O), (10, R), (14, L)],
+    [(10, F), (11, F), (11, '8 × 30 s em subida, a descer a trote'), (10, F), (0, O), (12, '10 × 1 min rápido, 1 min lento'), (16, L)],
+    [(10, F), (10, F), (10, R), (10, F), (0, O), (10, '6 × 1 min rápido, 1 min lento'), (12, L)],
+    [(11, F), (12, RIT(5, '4:10–4:05')), (12, '10 × 45 s em subida, a descer a trote'), (11, F), (0, O), (12, '12 × 1 min rápido, 1 min lento'), (18, L)],
+    [(10, F), (12, RIT(6, '4:05–4:00')), (12, '6 × 3 min a 3:40, 90 s a trote'), (10, F), (10, F), (11, '10 × 45 s em subida, a descer a trote'), (19, L)],
+    # Base
+    [(10, F), (10, F), (14, LAC), (10, F), (0, O), (10, R), (18, L)],
+    [(10, F), (13, RIT(8, '4:00–3:55')), (13, '5 × 5 min a 3:40, 90 s a trote'), (10, F), (10, SEX(3, '4:10')), (12, '12 × 300 m a 3:20, 60 s a trote'), (20, L)],
+    [(10, F), (13, RIT(8, '3:58–3:53')), (14, '4 × 2 km a 3:40, 90 s a trote'), (12, F), (10, SEX(4, '4:10')), (13, '10 × 400 m a 3:18, 60 s a trote'), (22, L)],
+    [(10, F), (14, RIT(9, '3:55–3:50')), (14, '5 × 1600 m a 3:36, 90 s a trote'), (12, F), (11, SEX(5, '4:08')), (13, '8 × 600 m a 3:20, 90 s a trote'), (24, L)],
+    [(12, F), (12, RIT(6, '3:55')), (12, '4 × 1 km a 3:34, 90 s a trote'), (12, F), (0, O), (12, R), (20, L)],
+    [(10, F), (14, RIT(9, '3:53–3:48')), (14, '3 × 3 km a 3:36, 2 min a trote'), (12, F), (12, SEX(6, '4:05')), (13, '12 × 400 m a 3:15, 60 s a trote'), (25, L)],
+    [(11, F), (15, RIT(10, '3:50–3:46')), (15, '5 × 2 km a 3:34, 90 s a trote'), (12, F), (13, SEX(6, '4:05')), (14, '6 × 800 m a 3:14, 2 min a trote'), (26, L)],
+    [(12, F), (12, RIT(5, '3:50')), (12, '6 × 400 m a 3:15, 90 s a trote'), (12, F), (10, F), (10, R), (16, 'Teste de 10 km. Referência: 34:30')],
+    # Limiar
+    [(12, F), (14, RIT(8, '3:50')), (15, '4 × 2 km a 3:30, 90 s a trote'), (12, F), (12, SEX(6, '4:05')), (13, '12 × 400 m a 3:10, 60 s a trote'), (26, L)],
+    [(11, F), (15, RIT(10, '3:50–3:46')), (15, '3 × 3 km a 3:30, 2 min a trote'), (13, F), (13, SEX(6, '4:03')), (14, '8 × 600 m a 3:10, 90 s a trote'), (27, L)],
+    [(12, F), (15, RIT(10, '3:48–3:45')), (16, '2 × 5 km a 3:30, 3 min a trote'), (13, F), (13, SEX(7, '4:02')), (15, '6 × 800 m a 3:10, 2 min a trote'), (28, L)],
+    [(12, F), (12, F), (14, LAC), (14, F), (0, O), (14, R), (22, L)],
+    [(12, F), (15, RIT(10, '3:48–3:45')), (17, '5 × 2 km a 3:28, 90 s a trote'), (14, F), (13, SEX(7, '4:00')), (15, '10 × 400 m a 3:06, 60 s a trote'), (28, L)],
+    [(12, F), (16, RIT(11, '3:47–3:45')), (17, '3 × 4 km a 3:27, 2 min a trote'), (15, F), (14, SEX(8, '4:00')), (15, '6 × 1 km a 3:13, 2 min a trote'), (29, L)],
+    [(13, F), (16, RIT(12, '3:47–3:45')), (18, '2 × 6 km a 3:27, 3 min a trote'), (15, F), (14, SEX(8, '4:00')), (15, '5 × 1200 m a 3:13, 2 min a trote'), (29, L)],
+    [(12, F), (13, RIT(5, '3:45')), (12, '6 × 400 m a 3:12, 90 s a trote'), (13, F), (10, F), (11, R), (17, 'Prova ou teste de 10 km. Referência: 33:30')],
+    # Velocidade
+    [(12, F), (15, RIT(10, '3:47–3:45')), (14, '6 × 1 km a 3:10, 2 min a trote'), (14, F), (14, SEX(8, '4:00')), (15, '3 × 2 km a 3:24, 90 s a trote'), (28, L)],
+    [(13, F), (16, RIT(10, '3:47–3:45')), (15, '5 × 1200 m a 3:08, 2 min a trote'), (16, F), (14, SEX(8, '3:58')), (16, '3 × 3 km a 3:25, 2 min a trote'), (28, L)],
+    [(14, F), (16, RIT(11, '3:47–3:45')), (15, '12 × 400 m a 3:02, 60 s a trote'), (17, F), (15, SEX(8, '3:58')), (17, '4 × 2,5 km a 3:24, 2 min a trote'), (28, L)],
+    [(13, F), (12, F), (14, LAC), (12, F), (10, F), (10, R), (23, L)],
+    [(13, F), (16, RIT(11, '3:46–3:44')), (15, '6 × 1 km a 3:06, 2 min a trote'), (16, F), (15, SEX(8, '3:58')), (17, '4 × 2,5 km a 3:23, 2 min a trote'), (28, L)],
+    [(14, F), (17, RIT(12, '3:46–3:44')), (16, '5 × 1600 m a 3:10, 2 min 30 s a trote'), (17, F), (15, SEX(8, '3:55')), (16, '3 × 3 km a 3:22, 2 min a trote'), (29, L)],
+    # Específico
+    [(14, F), (16, RIT(10, '3:45')), (17, '5 × 2 km a 3:19, 90 s a trote'), (18, F), (15, SEX(8, '3:55')), (15, '10 × 400 m a 3:02, 60 s a trote'), (29, L)],
+    [(13, F), (16, RIT(10, '3:45')), (18, '4 × 3 km a 3:20, 2 min a trote'), (17, F), (15, SEX(8, '3:55')), (16, '6 × 800 m a 3:06, 2 min a trote'), (29, L)],
+    [(13, F), (12, F), (14, LAC), (13, F), (10, F), (12, R), (24, L)],
+    [(14, F), (16, RIT(8, '3:45')), (15, '6 × 1 km a 3:14, 90 s a trote'), (17, F), (13, F), (10, R), (17, 'Prova ou teste de 10 km. Referência: 32:45')],
+    [(14, F), (17, RIT(10, '3:45–3:43')), (18, '3 × 4 km a 3:19, 2 min a trote'), (17, F), (15, SEX(8, '3:55')), (16, '12 × 400 m a 3:04, 60 s a trote'), (29, L)],
+    [(14, F), (18, RIT(12, '3:45–3:43')), (18, '3 × 5 km a 3:20, 3 min a trote'), (17, F), (14, SEX(7, '3:55')), (16, '6 × 1 km a 3:10, 2 min a trote'), (29, L)],
+    [(14, F), (16, RIT(10, '3:45')), (18, '2 × 6 km a 3:19, 3 min a trote'), (15, F), (13, F), (14, R), (26, 'Longo, com 12 km a 3:32')],
+    [(13, F), (14, RIT(8, '3:45')), (16, '8 km seguidos a 3:20'), (13, F), (10, F), (12, '8 × 400 m a 3:06, 60 s a trote'), (22, L)],
+    # Redução
+    [(12, F), (13, RIT(6, '3:45')), (13, '3 × 2 km a 3:19, 2 min a trote'), (13, F), (0, O), (11, '6 × 400 m a 3:08, 90 s a trote'), (16, L)],
+    [(8, F), (8, F), (10, '3 × 1 km a 3:19, 2 min a trote'), (6, F), (0, O), (4, 'Solto, com 4 retas'), (21.1, 'Meia Maratona de Copenhaga. Objetivo: 1h09:59')],
 ]
-D = lambda tipo, km, t: {'tipo': tipo, 'km': km, 't': t}
-FACIL, FOLGA = 'Corrida fácil', D('descanso', 0, 'Descanso')
 
 
 def tipo(t):
-    return 'facil' if t is None or t.startswith('Fácil') else 'qualidade'
+    if t == O: return 'descanso'
+    if t.startswith(('Corrida fácil', 'Fácil', 'Solto,')): return 'facil'
+    if t.startswith(('Ritmo:', 'Solta,')): return 'ritmo'
+    if t.startswith('Longo'): return 'longo'
+    if t.startswith(('Teste', 'Prova')): return 'teste'
+    if t.startswith('Meia Maratona'): return 'prova'
+    return 'qualidade'
 
 
-def semana(i, s):
-    if i == 0:
-        return [D('facil', 11, FACIL), D('facil', 10, FACIL), D('facil', 10, FACIL), D('facil', 10, 'Fácil, com ' + R), FOLGA, D('facil', 10, FACIL), D('longo', 12, 'Longo, fácil')]
-    if i == len(S) - 1:
-        return [D('facil', 8, FACIL), D('qualidade', 10, '3 × 1 km a 3:19, 2 min a trote'), D('facil', 8, FACIL),
-                D('facil', 6, 'Fácil, com ' + R), FOLGA, D('facil', 4, 'Solto, com 4 retas'), D('prova', 21.1, 'Meia Maratona de Copenhaga. Objetivo: 1h09:59')]
-    total, (k2, t2), (k4, t4), k7, t7 = s
-    pesos = [1, 1.25, 0, 0.95] if i < 8 or i == 36 else [0.9, 1.25, 0.9, 0.95]  # segunda, quarta, sexta, sábado
-    resto = total - k2 - k4 - k7
-    extra = resto - MINIMO * sum(p > 0 for p in pesos)
-    assert extra >= 0, (i + 1, extra)
-    f = [MINIMO + int(extra * p / sum(pesos)) if p else 0 for p in pesos]
-    f[1] += resto - sum(f)
-    seg, qua, sex, sab = [D('facil', k, FACIL + (', se quiseres em duas partes' if k >= 16 else '')) if k else FOLGA for k in f]
-    dom = D('longo', k7, t7 or 'Longo, fácil') if not t7 or t7.startswith('Longo') else D('teste', k7, t7)
-    return [seg, D(tipo(t2), k2, t2 or FACIL), qua, D(tipo(t4), k4, t4 or FACIL), sex, sab, dom]
+def extra(i, j):
+    """Trabalho além da corrida: mobilidade à quinta e à segunda, força à quarta."""
+    if i == len(S) - 1: return 'Mobilidade leve, 15 min' if j in (0, 3) else ''
+    if j == 3: return 'Mobilidade, 35 min'
+    if j == 0: return 'Mobilidade, 10 min'
+    if j == 2 and i < 36 and S[i][2][1] != LAC: return 'Força, 25 min, depois da corrida'
+    return ''
 
 
 fases = [f for f in FASES for _ in range(f[1])]
-assert len(fases) == len(S) == 38
-ini, saida = date(2026, 12, 28), []
+assert len(fases) == len(S) == 38 and INICIO + timedelta(7 * 38 - 1) == PROVA
+saida = []
 for i, s in enumerate(S):
-    d = semana(i, s)
-    km = round(sum(x['km'] for x in d), 1)
-    assert len(d) == 7 and (s is None or km == s[0]), (i + 1, km)
-    saida.append({'ini': (ini + timedelta(7 * i)).isoformat(), 'fase': fases[i][0], 'nota': fases[i][2], 'km': km, 'dias': d})
-assert date.fromisoformat(saida[-1]['ini']) + timedelta(6) == date(2027, 9, 19)
+    assert len(s) == 7
+    d = [{'tipo': tipo(t), 'km': k, 't': t, 'x': extra(i, j)} for j, (k, t) in enumerate(s)]
+    assert i == 37 or all(x['km'] == 0 or x['km'] >= MINIMO for x in d), i + 1
+    assert all((x['km'] == 0) == (x['tipo'] == 'descanso') for x in d), i + 1
+    saida.append({'ini': (INICIO + timedelta(7 * i)).isoformat(), 'fase': fases[i][0], 'nota': fases[i][2],
+                  'km': round(sum(x['km'] for x in d), 1), 'dias': d})
 Path(__file__).resolve().parent.parent.joinpath('conteudo/plano.json').write_text(
     json.dumps(saida, ensure_ascii=False, indent=1), encoding='utf-8')
-print(' '.join(f"S{i+1}:{x['km']:g}" for i, x in enumerate(saida)), '| total', round(sum(x['km'] for x in saida)))
-print('maior corrida fácil', max(d['km'] for x in saida for d in x['dias'] if d['tipo'] == 'facil'),
-      '| longo máx % semana', max(round(100 * x['dias'][6]['km'] / x['km']) for x in saida[:-1]))
+if __name__ == '__main__':
+    print(' '.join(f"S{i+1}:{x['km']:g}" for i, x in enumerate(saida)), '| total', round(sum(x['km'] for x in saida)))
+    for i, x in enumerate(saida):
+        for j, y in enumerate(x['dias']):
+            if y['tipo'] in ('teste', 'prova'):
+                print(f"S{i+1}", INICIO + timedelta(7 * i + j), y['t'])
