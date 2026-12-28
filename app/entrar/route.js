@@ -1,3 +1,5 @@
+import { emFalta } from '@/lib/env';
+import { paginaDeErro } from '@/lib/erro';
 import { COOKIE, DIAS, nova, passwordCerta } from '@/lib/sessao';
 
 const pagina = (erro) => new Response(`<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Painel do atleta</title>
@@ -17,11 +19,19 @@ const biscoito = (v, s) =>
   `${COOKIE}=${v}; Path=/; Max-Age=${s}; HttpOnly; SameSite=Lax${process.env.NODE_ENV === 'production' && !process.env.SEM_HTTPS ? '; Secure' : ''}`;
 
 export async function GET(req) {
+  if (emFalta().length) return paginaDeErro(new Error('Configuração incompleta.'));
   if (new URL(req.url).searchParams.has('sair'))
     return new Response(null, { status: 303, headers: { Location: '/entrar', 'Set-Cookie': biscoito('', 0) } });
   return pagina(false);
 }
 export async function POST(req) {
+  try {
+    return await entrar(req);
+  } catch (e) {
+    return paginaDeErro(e);
+  }
+}
+async function entrar(req) {
   const certa = passwordCerta((await req.formData()).get('password'));
   if (!certa) {
     await new Promise((r) => setTimeout(r, 1000));
