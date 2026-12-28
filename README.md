@@ -55,6 +55,7 @@ npm run dev
 
 - `public/`: ícones e manifesto da app instalada
 - `conteudo/painel.html`: o aspeto e o cálculo da prontidão
+- `ferramentas/gerar_plano.py`: o plano de treino. Muda-o lá e corre o ficheiro para refazer `conteudo/plano.json`
 - `lib/garmin.js`: o que se lê da Garmin
 - `lib/fit.js`: os ritmos por quilómetro e o percurso, lidos do ficheiro do relógio
 - `lib/dados.js`: o cálculo da carga
