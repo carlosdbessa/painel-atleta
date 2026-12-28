@@ -1,0 +1,58 @@
+# Painel do atleta
+
+Next.js no Vercel, base de dados no Supabase, dados da API pessoal da Garmin (só leitura, só os teus).
+
+## Pôr no ar
+
+1. **Supabase**: cria um projeto novo (região UE). Em SQL Editor, cola e corre `supabase/schema.sql`.
+   Em Settings > API Keys, copia o URL do projeto e uma chave secreta (`sb_secret_...`).
+2. **GitHub**: cria um repositório **privado** `painel-atleta` e, nesta pasta:
+
+   ```bash
+   git init && git add . && git commit -m "Painel do atleta"
+   git branch -M main
+   git remote add origin https://github.com/O_TEU_UTILIZADOR/painel-atleta.git
+   git push -u origin main
+   ```
+
+3. **Vercel**: Add New > Project, importa o repositório e preenche as variáveis antes do primeiro deploy:
+
+   | Variável | Valor |
+   | --- | --- |
+   | `GARMIN_API_KEY` | a chave criada em connect.garmin.com/app/settings/personalApiToken |
+   | `SUPABASE_URL` | o URL do projeto |
+   | `SUPABASE_SECRET_KEY` | a chave secreta |
+   | `APP_PASSWORD` | a password do painel, com 12 caracteres ou mais |
+   | `CRON_SECRET` | texto aleatório: `openssl rand -hex 32` |
+
+4. Abre o endereço do Vercel e entra. A primeira vez vai buscar um ano de dados.
+
+## Instalar no telemóvel
+
+- **iPhone**: abre o endereço no Safari, Partilhar > Adicionar ao ecrã principal. Entra outra vez com a password na primeira abertura.
+- **Android**: no Chrome, menu > Adicionar ao ecrã principal.
+- **Mac**: no Safari, Ficheiro > Adicionar à Dock.
+
+## Como funciona
+
+- Atualiza todas as manhãs (`vercel.json`, 7h UTC) e sempre que abres o painel com dados de há mais de 30 minutos.
+- Cada atualização repete os últimos 7 dias, porque a Garmin ainda os pode corrigir.
+- A carga é calculada ao abrir. Se mudares a FC máxima, todo o histórico é recalculado.
+- As tabelas têm RLS sem políticas: só o servidor lhes acede.
+- A chave da Garmin dura no máximo um ano. Quando expirar, troca `GARMIN_API_KEY` no Vercel e faz Redeploy.
+
+## Correr no Mac
+
+```bash
+cp .env.example .env.local   # preenche os valores
+npm install
+npm run dev
+```
+
+## Onde mexer
+
+- `public/`: ícones e manifesto da app instalada
+- `conteudo/painel.html`: o aspeto e o cálculo da prontidão
+- `lib/garmin.js`: o que se lê da Garmin
+- `lib/dados.js`: o cálculo da carga
+- `lib/sync.js`: a atualização

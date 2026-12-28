@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Painel do atleta</title>
+<meta name="robots" content="noindex"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icone-180.png"><link rel="icon" href="/icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atleta"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#b23c27">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110f);--ink:light-dark(#1f1512,#f6ece8);--dim:light-dark(#6d5a54,#b9a59e);--line:light-dark(#e6dbd7,#3a2c27);--tint:light-dark(#fbf1ee,#221916);--red:light-dark(#c23a22,#e8583c);--blue:light-dark(#1f6fb2,#3f8fd6);--pista:light-dark(#b23c27,#83301f);--corredor:light-dark(#96301e,#662416);--relva:light-dark(#2f6b3f,#24522f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:28px}p{margin:0;max-width:68ch}.n{font-size:44px}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px,env(safe-area-inset-right)) clamp(28px,4vw,52px) max(5vw,16px,env(safe-area-inset-left))}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}body::before{content:"";position:fixed;z-index:8;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--pista)}.in{max-width:1240px;margin:auto}.dim{color:var(--dim)}small{font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px clamp(28px,5vw,72px)}
+svg{display:block;width:100%}svg text{fill:var(--dim);font:13px Barlow,sans-serif}
+button,summary,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#topo{background:var(--pista);color:#fff}#topo .in{display:grid;gap:24px}
+.palco{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 48px;align-items:center}
+.pista{position:relative;container-type:inline-size}
+.pista .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.pista .n{font-size:22cqw;line-height:.85}.pista span{font-size:max(13px,3.2cqw)}
+.pista text{fill:#fff;font:600 13px "Barlow Condensed",sans-serif}
+#fat{list-style:none;margin:0;padding:0}#fat li{display:grid;grid-template-columns:24px 1fr auto;gap:0 10px;padding:9px 0;border-top:1px solid #ffffff40}
+#fat b{font-weight:600}#fat em{font-style:normal;grid-column:2/4;font-size:14px}
+</style>
+<header id="topo" class="band"><div class="in">
+<div><p id="hoje"></p><h1 id="veredito">Prontidão de hoje</h1><p id="porque" style="margin-top:8px"></p></div>
+<div class="palco"><div class="pista"><svg id="pista" viewBox="0 0 720 400" role="img" aria-label="Pista com seis corredores, um por fator da prontidão"></svg><div class="c"><div class="n" id="nota"></div><span>em 100</span></div></div>
+<ol id="fat"></ol></div>
+<p id="origem"></p>
+</div></header>
+
+<main>
+<section class="band"><div class="in two">
+<div><h2>Últimos 14 dias</h2><p class="dim" id="t14"></p><svg id="g14" height="190" role="img" aria-label="Prontidão diária nos últimos 14 dias"></svg></div>
+<div><h2>Quilómetros por semana</h2><p class="dim" id="tkm"></p><svg id="gkm" height="190" role="img" aria-label="Quilómetros por semana nas últimas 12 semanas"></svg></div>
+</div></section>
+
+<section class="band" style="background:var(--tint)"><div class="in">
+<h2 id="tforma">Forma e fadiga</h2><p class="dim" id="sforma"></p>
+<svg id="gforma" height="270" role="img" aria-label="Forma e fadiga nos últimos 90 dias"></svg>
+</div></section>
+
+<style>
+.obj{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--line)}.obj .n{font-size:32px;text-align:right}
+#lista label{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line);cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--red)}#lista input:checked+span{text-decoration:line-through;color:var(--dim)}
+</style>
+<section class="band"><div class="in two">
+<div><h2>Último treino</h2><p id="treino" style="margin-top:6px"></p><svg id="gsplit" height="210" role="img" aria-label="Ritmo de cada quilómetro"></svg><small class="dim" id="nsplit"></small></div>
+<div><h2>Hoje</h2><div id="lista" style="margin-top:12px"></div><small class="dim" id="guardar" role="status"></small></div>
+</div></section>
+
+<section class="band" style="background:var(--tint)"><div class="in two">
+<div><p>Meia Maratona de Copenhaga</p><div class="n" id="dias" style="font-size:clamp(64px,12vw,112px);color:var(--red)"></div><p>19 de setembro de 2027, às 9h30, hora local. Objetivo: menos de 1h10.</p></div>
+<div><h2>O que falta para os objetivos</h2><div id="objs" style="margin-top:14px"></div><p class="dim" id="riegel" style="border-top:1px solid var(--line);padding-top:14px"></p></div>
+</div></section>
+
+<style>
+.peso{display:grid;grid-template-columns:minmax(116px,1fr) minmax(90px,220px) 48px;gap:4px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.peso small{grid-column:1/-1}.peso input{width:100%;height:44px;accent-color:var(--red)}.peso output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+button{min-height:44px;padding:8px 18px;border:1px solid var(--ink);background:none;border-radius:6px;cursor:pointer}button.p{background:var(--ink);color:var(--bg)}
+summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}#ffc input{width:120px;min-height:44px;padding:8px 12px;background:var(--bg);border:1px solid var(--dim);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 8px;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}
+#dica{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:14px;max-width:230px}
+</style>
+<section class="band"><div class="in">
+<h2>Como se chega ao número</h2><p class="dim" style="margin:6px 0 16px">A prontidão é uma média ponderada, não uma medida fisiológica. Ajusta os pesos ao que notas em ti. Nos dias com menos de 40% do peso disponível, não há nota.</p>
+<div id="pesos"></div><button id="repor" style="margin-top:12px">Repor pesos</button>
+<h2 style="margin-top:44px">Garmin</h2>
+<p id="estado" role="status" style="margin:6px 0 14px"></p><button class="p" id="sinc">Atualizar agora</button>
+<form id="ffc" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:28px 0 8px">
+<label>FC máxima<br><input id="fcmax" type="number" inputmode="numeric" min="120" max="230"></label>
+<label>FC no limiar<br><input id="fclim" type="number" inputmode="numeric" min="90" max="225"></label><button>Guardar</button></form>
+<small class="dim" id="nfc"></small>
+<details><summary>Ver os 14 dias em tabela</summary><div class="scroll"><table id="tab"></table></div></details>
+<p style="margin-top:28px"><a href="/entrar?sair" style="color:inherit;display:inline-block;padding:10px 0">Terminar sessão</a></p></div></section>
+</main><div id="dica" hidden></div>
+
+<script>const INICIAL=/*INICIAL*/null;</script>
+<script>
+{
+const $=i=>document.getElementById(i),cl=(x,a=0,b=100)=>Math.min(b,Math.max(a,x)),f1=x=>x.toFixed(1).replace('.',','),D=864e5;
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,dia=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},soma=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const curta=s=>dia(s).toLocaleDateString('pt-PT',{day:'numeric',month:'short'}),hm=h=>{const m=Math.round(h*60);return`${m/60|0}h${pad(m%60)}`},ritmo=s=>{s=Math.round(s);return`${s/60|0}:${pad(s%60)}`},tempo=s=>{s=Math.round(s);return`${s/3600|0}h${pad((s%3600)/60|0)}:${pad(s%60)}`};
+const med=a=>a.reduce((x,y)=>x+y,0)/a.length,sinal=x=>(x>0?'+':x<0?'−':'')+Math.abs(Math.round(x));
+const NEC=8;
+const F=[
+ {k:'hrv',n:'HRV',w:25,r:'70 pontos na tua média de 28 dias; 3 por cada 1% acima ou abaixo.'},
+ {k:'fc',n:'FC em repouso',w:15,r:'80 pontos na tua média de 28 dias; perde 7 por cada batimento acima. Só conta nas noites com sono registado.'},
+ {k:'sono',n:'Sono',w:20,r:'Horas dormidas a dividir por 8.'},
+ {k:'div',n:'Dívida de sono',w:10,r:'Horas em falta nos últimos 7 dias; perde 10 pontos por hora. Precisa de 4 noites registadas.'},
+ {k:'tsb',n:'Frescura',w:20,r:'Forma menos fadiga (TSB). 80 pontos em zero; 2 por cada ponto de diferença. Sai da conta quando a forma está abaixo de 60% do pico dos últimos 120 dias.'},
+ {k:'rac',n:'Rácio de carga',w:10,r:'Fadiga a dividir por forma. Máximo entre 0,8 e 1,2. É um indicador discutido, por isso pesa pouco.'}];
+let W=Object.fromEntries(F.map(f=>[f.k,f.w])),dados,real=true,feitos=INICIAL.feitos;
+
+function calc(o){for(const x of o)if(x.sono==null)x.fc=null;
+ let f=med(o.slice(0,28).map(x=>x.carga)),a=f;
+ o.forEach((x,i)=>{x.tsb=f-a;f+=(x.carga-f)/42;a+=(x.carga-a)/7;x.ctl=f;x.atl=a;x.rac=f?a/f:null;x.pico=Math.max(...o.slice(Math.max(0,i-119),i+1).map(y=>y.ctl??0));x.retoma=x.ctl<x.pico*.6;
+  const b=k=>{const v=o.slice(Math.max(0,i-28),i).map(y=>y[k]).filter(y=>y!=null);return v.length>=7?med(v):null};
+  x.bh=b('hrv');x.bf=b('fc');const s=o.slice(Math.max(0,i-6),i+1).map(y=>y.sono).filter(y=>y!=null);x.div=s.length>=4?s.reduce((t,y)=>t+Math.max(0,NEC-y),0):null;
+  x.p={hrv:x.hrv!=null&&x.bh?cl(70+(x.hrv/x.bh-1)*300):null,fc:x.fc!=null&&x.bf?cl(80-(x.fc-x.bf)*7):null,sono:x.sono!=null?cl(x.sono/NEC*100):null,div:x.div!=null?cl(100-x.div*10):null,tsb:x.retoma?null:cl(80+x.tsb*2),rac:x.rac==null?null:cl(100-Math.max(0,x.rac-1.2,.8-x.rac)*150)}});
+ return o}
+function nota(x){let t=0,w=0;for(const f of F)if(x.p[f.k]!=null){t+=x.p[f.k]*W[f.k];w+=W[f.k]}const T=F.reduce((q,f)=>q+W[f.k],0);return w&&w>=T*.4?Math.round(t/w):null}
+const txt={hrv:x=>[x.hrv+' ms',`média ${Math.round(x.bh)} ms`],fc:x=>[x.fc+' bpm',`média ${Math.round(x.bf)} bpm`],sono:x=>[hm(x.sono),'referência 8h00'],div:x=>[hm(x.div),'em falta nos últimos 7 dias'],tsb:x=>[sinal(x.tsb),'forma menos fadiga'],rac:x=>[x.rac.toFixed(2).replace('.',','),'fadiga a dividir por forma']};
+
+function topo(){const x=dados.at(-1),n=nota(x);$('nota').textContent=n??'–';
+ $('hoje').textContent=dia(x.d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});
+ $('veredito').textContent=n==null?'Faltam dados para hoje':x.retoma?(n>=50?'Volta aos treinos aos poucos':'Dia para recuperar'):n>=80?'Podes treinar forte':n>=65?'Treina como planeado':n>=50?'Baixa a intensidade':'Dia para recuperar';
+ const v=F.filter(f=>x.p[f.k]!=null&&W[f.k]).sort((a,b)=>x.p[a.k]-x.p[b.k]);
+ $('porque').textContent=x.retoma?`A tua forma está em ${Math.round(x.ctl)}, contra um pico de ${Math.round(x.pico)} nos últimos quatro meses. Estás descansado, mas ainda sem base para treinar forte.`:v.length?`O que mais puxa para baixo: ${v[0].n} (${Math.round(x.p[v[0].k])} em 100). O melhor sinal: ${v.at(-1).n} (${Math.round(x.p[v.at(-1).k])}).`:'';
+ $('origem').textContent=real?`Os teus dados, até ${curta(x.d)}.`:'';
+ let s='<rect x="104" y="104" width="512" height="192" rx="96" fill="var(--relva)"/>';
+ F.forEach((f,i)=>{const r=104+i*16,p=`M520 ${200+r}A${r} ${r} 0 0 0 520 ${200-r}H200A${r} ${r} 0 0 0 200 ${200+r}Z`,v=x.p[f.k];
+  s+=`<path d="${p}" fill="none" stroke="var(--corredor)" stroke-width="13"/>`;if(v!=null)s+=`<path d="${p}" fill="none" stroke="#fff" stroke-opacity="${W[f.k]?1:.3}" stroke-width="13" pathLength="100" stroke-dasharray="${v} 101" data-t="${f.n}: ${Math.round(v)} em 100"/>`});
+ s+='<path d="M520 296V392" stroke="#ffd84a" stroke-width="4"/>'+F.map((f,i)=>`<text x="507" y="${308.5+i*16}" text-anchor="middle" ${x.p[f.k]>97?'style="fill:#96301e"':''}>${i+1}</text>`).join('');$('pista').innerHTML=s;
+ $('fat').innerHTML=F.map((f,i)=>{const t=f.k=='tsb'&&x.retoma?[sinal(x.tsb),'fora da conta: vem de pouco treino, não de recuperação']:x.p[f.k]==null?['sem dados','fora da conta']:txt[f.k](x);return`<li><span>${i+1}</span><b>${f.n}</b><b>${t[0]}</b><em>${t[1]}${x.p[f.k]==null?'':' · '+Math.round(x.p[f.k])+' pontos'}</em></li>`}).join('')}
+
+function barras(id,a,{max,forte,rot,min=0}){const s=$(id),w=s.clientWidth,h=+s.getAttribute('height'),b=h-24,t=24,g=w/a.length,l=Math.min(g-2,44);if(!w)return;
+ s.innerHTML=`<path d="M0 ${b}H${w}" stroke="var(--line)"/>`+a.map((v,i)=>{const H=v.y==null?0:Math.max(2,(v.y-min)/(max-min)*(b-t)),X=i*g+(g-l)/2,r=Math.min(4,H,l/2),y=b-H,on=forte(i);
+  return`<path d="M${X} ${b}V${y+r}q0 ${-r} ${r} ${-r}H${X+l-r}q${r} 0 ${r} ${r}V${b}Z" fill="var(--red)" fill-opacity="${on?1:.42}"/>${on&&v.y!=null?`<text x="${cl(X+l/2,16,w-16)}" y="${y-7}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${v.r}</text>`:''}${rot(i)?`<text x="${cl(X+l/2,22,w-22)}" y="${h-5}" text-anchor="middle">${v.x}</text>`:''}<rect x="${i*g}" y="0" width="${g}" height="${h}" fill="transparent" data-t="${v.t}"/>`}).join('')}
+function semanas(){const m=new Map;for(const x of dados){const d=dia(x.d),k=iso(soma(d,-((d.getDay()+6)%7)));m.set(k,(m.get(k)||0)+x.km)}return[...m].slice(-12)}
+function graficos(){
+ const u=dados.slice(-14),N=u.map(nota),v=N.filter(x=>x!=null);$('t14').textContent=v.length?`Média de ${Math.round(med(v))}. Mínimo ${Math.min(...v)}, máximo ${Math.max(...v)}.`:'Sem dados.';
+ barras('g14',u.map((x,i)=>({y:N[i],r:N[i],x:curta(x.d),t:`${curta(x.d)}: ${N[i]??'sem dados'}`})),{max:100,forte:i=>i==u.length-1,rot:i=>i==0||i==7||i==u.length-1});
+ const s=semanas(),k=s.map(x=>x[1]),ant=k.slice(-5,-1);$('tkm').textContent=`${Math.round(k.at(-1))} km esta semana.`+(ant.length?` Média das ${ant.length} anteriores: ${Math.round(med(ant))} km.`:'');
+ barras('gkm',s.map(x=>({y:x[1],r:Math.round(x[1]),x:curta(x[0]),t:`Semana de ${curta(x[0])}: ${Math.round(x[1])} km`})),{max:Math.max(1,...k),forte:i=>i==s.length-1,rot:i=>i==0||i==(s.length>>1)||i==s.length-1});
+ forma();splits()}
+function forma(){const s=$('gforma'),w=s.clientWidth,h=270,o=dados.slice(-90),c=o.at(-1);if(!w)return;
+ const all=o.flatMap(x=>[x.ctl,x.atl]),lo=Math.floor(Math.min(...all)/10)*10,hi=Math.ceil((Math.max(...all)+1)/10)*10,R=w-74,X=i=>30+i/(o.length-1)*(R-30),Y=v=>12+(hi-v)/(hi-lo)*(h-44),L=k=>o.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1)).join('');
+ const p=o.length>28?c.ctl-o.at(-29).ctl:0;$('tforma').textContent=o.length<=28?'Forma e fadiga':Math.abs(p)<2?'A forma está estável há quatro semanas':`A forma ${p>0?'subiu':'desceu'} ${Math.round(Math.abs(p))} pontos em quatro semanas`;
+ $('sforma').textContent='Forma é a carga média de cerca de 42 dias (CTL); fadiga é a de 7 (ATL).';
+ let a=Y(c.ctl),b=Y(c.atl);if(Math.abs(a-b)<34){const m=(a+b)/2,q=a<=b?-17:17;a=m+q;b=m-q}
+ const e=(y,n,v,cor)=>`<circle cx="${R+8}" cy="${y-4}" r="4" fill="${cor}"/><text x="${R+16}" y="${y}">${n}</text><text x="${R+16}" y="${y+15}" style="fill:var(--ink);font-weight:600">${Math.round(v)}</text>`,g=(R-30)/(o.length-1);
+ s.innerHTML=[lo,(lo+hi)/2,hi].map(v=>`<path d="M30 ${Y(v)}H${R}" stroke="var(--line)"/><text x="0" y="${Y(v)+4}">${Math.round(v)}</text>`).join('')+`<path d="${L('atl')}" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="${L('ctl')}" fill="none" stroke="var(--red)" stroke-width="3"/>`+e(a,'Forma',c.ctl,'var(--red)')+e(b,'Fadiga',c.atl,'var(--blue)')+`<path id="mira" stroke="var(--dim)"/>`+[0,o.length>>1,o.length-1].map((i,j)=>`<text x="${X(i)}" y="${h-6}" text-anchor="${['start','middle','end'][j]}">${curta(o[i].d)}</text>`).join('')+o.map((x,i)=>`<rect x="${X(i)-g/2}" y="0" width="${g}" height="${h}" fill="transparent" data-m="${X(i)}" data-t="${curta(x.d)}: forma ${Math.round(x.ctl)}, fadiga ${Math.round(x.atl)}, frescura ${sinal(x.tsb)}"/>`).join('')}
+function splits(){const x=[...dados].reverse().find(x=>x.km>0),s=$('gsplit');if(!x){s.innerHTML='';$('treino').textContent='Ainda sem treinos.';return}
+ const r=x.min*60/x.km;$('treino').textContent=`${curta(x.d)}: ${f1(x.km)} km em ${hm(x.min/60)}`+(x.min?`, a ${ritmo(r)} por km. Carga ${Math.round(x.carga)}.`:'.');
+ s.style.display=real?'none':'';$('nsplit').textContent=real?'':'Ritmo de cada quilómetro. Barra mais alta, mais rápido. O mapa do percurso entra com os dados do relógio.';if(real)return;
+ const n=Math.floor(x.km),a=[...Array(n)].map((_,i)=>r+9-18*i/Math.max(1,n-1)+Math.sin(i*2.3)*4),m=a.indexOf(Math.min(...a));
+ barras('gsplit',a.map((v,i)=>({y:-v,r:ritmo(v),x:i+1,t:`Km ${i+1}: ${ritmo(v)}`})),{min:-(r+30),max:-Math.min(...a),forte:i=>i==m,rot:i=>n<10||i%3==0})}
+function tabela(){$('tab').innerHTML='<tr><th>Dia<th>Nota<th>Km<th>HRV<th>FC<th>Sono</tr>'+dados.slice(-14).reverse().map(x=>`<tr><td>${curta(x.d)}<td>${nota(x)??'–'}<td>${f1(x.km)}<td>${x.hrv??'–'}<td>${x.fc??'–'}<td>${x.sono==null?'–':hm(x.sono)}</tr>`).join('')}
+function tudo(){topo();graficos();tabela()}
+function pesos(){const t=F.reduce((a,f)=>a+W[f.k],0);for(const f of F){$('w-'+f.k).value=W[f.k];$('o-'+f.k).textContent=t?Math.round(W[f.k]/t*100)+'%':'0%'}}
+
+$('pesos').innerHTML=F.map(f=>`<div class="peso"><label for="w-${f.k}"><b>${f.n}</b></label><input type="range" id="w-${f.k}" min="0" max="50" step="5"><output id="o-${f.k}"></output><small class="dim">${f.r}</small></div>`).join('');
+const TAREFAS=[['treino','Treino feito'],['mob','10 minutos de mobilidade'],['agua','Hidratação ao longo do dia'],['notas','Registar como me senti'],['cama','Deitar a horas']],HOJE=INICIAL.hoje;
+$('lista').innerHTML=TAREFAS.map(([k,t])=>`<label><input type="checkbox" id="c-${k}"><span>${t}</span></label>`).join('');
+
+let fila=Promise.resolve();const api=async(u,o)=>{const r=await fetch(u,o),j=await r.json().catch(()=>({}));if(r.status==401){location.href='/entrar';throw Error('Sessão terminada.')}if(!r.ok)throw Error(j.erro||'Algo falhou. Tenta outra vez.');return j};
+const grava=(chave,valor)=>fila=fila.then(()=>api('/api/estado',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({chave,valor})})).then(()=>{$('guardar').textContent='Guardado.';return true}).catch(e=>{$('guardar').textContent=e.message;return false});
+let tw;$('pesos').addEventListener('input',e=>{W[e.target.id.slice(2)]=+e.target.value;pesos();if(dados)tudo();clearTimeout(tw);tw=setTimeout(()=>grava('pesos',{...W}),600)});
+$('repor').onclick=()=>{for(const f of F)W[f.k]=f.w;pesos();if(dados)tudo();grava('pesos',{...W})};
+$('lista').addEventListener('change',e=>{feitos[e.target.id.slice(2)]=e.target.checked;grava('dia:'+HOJE,{...feitos})});
+const S=INICIAL.sync,FC=INICIAL.fc,estado=$('estado');
+estado.textContent=(S.em?`Última atualização: ${new Date(S.em).toLocaleString('pt-PT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`:'Ainda sem dados.')+(S.erro?` A última tentativa falhou: ${S.erro}`:'');
+async function sinc(){const b=$('sinc');b.disabled=true;estado.textContent=S.em?'A atualizar…':'A ir buscar um ano de dados à Garmin. Pode demorar um minuto…';try{const j=await api('/api/sync',{method:'POST'});if(j.ocupado){estado.textContent='Já está uma atualização a correr. Tenta daqui a pouco.';b.disabled=false;return}await fila;location.reload()}catch(e){estado.textContent=e.message;b.disabled=false}}
+$('sinc').onclick=sinc;
+$('fcmax').value=FC.max??'';$('fclim').value=FC.limiar??'';$('nfc').textContent=FC.max?`A carga de cada treino usa estes valores e a FC em repouso (${FC.repouso}). Vêm da Garmin se não os mudares.`:'Sem FC máxima, cada minuto de treino conta 1 ponto.';
+$('ffc').onsubmit=async e=>{e.preventDefault();const n=i=>$(i).value?+$(i).value:null;if(await grava('fc',{max:n('fcmax'),limiar:n('fclim')}))location.reload();else $('nfc').textContent=$('guardar').textContent};
+
+$('dias').textContent=(()=>{const n=Math.round((new Date(2027,8,19)-dia(HOJE))/D);return n>0?n+' dias':n==0?'É hoje':'Concluída'})();
+const MEIA=4338,MARA=9205;
+$('objs').innerHTML=[['Meia maratona',MEIA,4200,21.0975],['Maratona',MARA,9000,42.195]].map(([n,a,b,k])=>`<div class="obj"><span>${n}</span><span class="n">−${ritmo(a-b)}</span><small class="dim">De ${tempo(a)} para ${tempo(b)}</small><small class="dim">${ritmo(a/k)} → ${ritmo(b/k)} por km</small></div>`).join('');
+$('riegel').textContent=`Pela fórmula de Riegel, ${tempo(MEIA)} na meia equivale a ${tempo(MEIA*2**1.06)} na maratona. Para lá chegares abaixo de 2h30, a marca equivalente na meia é ${tempo(9000/2**1.06)}.`;
+
+const dica=$('dica'),mostra=e=>{const t=e.target.closest?.('[data-t]'),m=$('mira');if(m)m.removeAttribute('d');if(!t){dica.hidden=true;return}dica.textContent=t.dataset.t;dica.hidden=false;if(t.dataset.m&&m)m.setAttribute('d',`M${t.dataset.m} 8V238`);dica.style.left=cl(e.clientX-dica.offsetWidth/2,8,innerWidth-dica.offsetWidth-8)+'px';dica.style.top=Math.max(8,e.clientY-dica.offsetHeight-16)+'px'};
+addEventListener('pointermove',mostra);addEventListener('pointerdown',mostra);addEventListener('scroll',()=>dica.hidden=true,{passive:true});
+
+for(const[k]of TAREFAS)$('c-'+k).checked=!!feitos[k];
+if(INICIAL.pesos)for(const f of F)W[f.k]=INICIAL.pesos[f.k]??f.w;
+pesos();
+if(INICIAL.dias.length>=14){dados=calc(INICIAL.dias);tudo();const ro=new ResizeObserver(graficos);ro.observe($('gforma'))}
+else{$('veredito').textContent='Ainda não há dados';$('porque').textContent='Os teus dados da Garmin aparecem aqui assim que a primeira atualização terminar. Vê o estado no fundo da página.';document.querySelector('.palco').hidden=true;document.querySelector('.palco').style.display='none'}
+// Instalada no telemóvel, a página fica em memória: ao voltar, recarrega se já for antiga ou de outro dia.
+const aberta=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&!$('sinc').disabled&&(Date.now()-aberta>18e5||iso(new Date())!=HOJE))location.reload()});
+// Ao abrir, atualiza se os dados tiverem mais de 30 minutos. Depois de um erro, espera por ti.
+if(!S.erro&&(!S.em||Date.now()-Date.parse(S.em)>18e5))sinc();
+}
+</script></body></html>
