@@ -243,9 +243,9 @@ $('fcmax').value=FC.max??'';$('fclim').value=FC.limiar??'';$('nfc').textContent=
 $('ffc').onsubmit=async e=>{e.preventDefault();const n=i=>$(i).value?+$(i).value:null;if(await grava('fc',{max:n('fcmax'),limiar:n('fclim')}))location.reload();else $('nfc').textContent=$('guardar').textContent};
 
 $('dias').textContent=(()=>{const n=Math.round((new Date(2027,8,19)-dia(HOJE))/D);return n>0?n+' dias':n==0?'É hoje':'Concluída'})();
-const MEIA=4338,MARA=9205;
-$('objs').innerHTML=[['Meia maratona',MEIA,4200,21.0975],['Maratona',MARA,9000,42.195]].map(([n,a,b,k])=>`<div class="obj"><span>${n}</span><span class="n">−${ritmo(a-b)}</span><small class="dim">De ${tempo(a)} para ${tempo(b)}</small><small class="dim">${ritmo(a/k)} → ${ritmo(b/k)} por km</small></div>`).join('');
-$('riegel').textContent=`Pela fórmula de Riegel, ${tempo(MEIA)} na meia equivale a ${tempo(MEIA*2**1.06)} na maratona. Para lá chegares abaixo de 2h30, a marca equivalente na meia é ${tempo(9000/2**1.06)}.`;
+const MEIA=4309,MARA=9205;
+$('objs').innerHTML=[['Meia maratona',MEIA,4200,21.0975],['Maratona',MARA,9000,42.195]].map(([n,a,b,k])=>`<div class="obj"><span>${n}</span><span class="n">−${ritmo(a-b)}</span><small class="dim">De ${tempo(a)}${a==MEIA?' (chip, Almada 2023)':''} para ${tempo(b)}</small><small class="dim">${ritmo(a/k)} → ${ritmo(b/k)} por km</small></div>`).join('');
+{const q=MEIA*2**1.06;$('riegel').textContent=`Pela fórmula de Riegel, ${tempo(MEIA)} na meia equivale a ${tempo(q)} na maratona`+(q<9000?', já abaixo de 2h30. É uma estimativa: conta com treino específico de maratona.':`. Para ficares abaixo de 2h30, a marca equivalente na meia é ${tempo(9000/2**1.06)}.`)}
 
 const dica=$('dica'),mostra=e=>{const t=e.target.closest?.('[data-t]'),m=$('mira');if(m)m.removeAttribute('d');if(!t){dica.hidden=true;return}dica.textContent=t.dataset.t;dica.hidden=false;if(t.dataset.m&&m)m.setAttribute('d',`M${t.dataset.m} 8V238`);dica.style.left=cl(e.clientX-dica.offsetWidth/2,8,innerWidth-dica.offsetWidth-8)+'px';dica.style.top=Math.max(8,e.clientY-dica.offsetHeight-16)+'px'};
 addEventListener('pointermove',mostra);addEventListener('pointerdown',mostra);addEventListener('scroll',()=>dica.hidden=true,{passive:true});
