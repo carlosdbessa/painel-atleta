@@ -38,7 +38,7 @@ button,summary,input,textarea{font:inherit;color:inherit}:focus-visible{outline:
 
 <main>
 <section class="band"><div class="in two">
-<div><h2>Últimos 14 dias</h2><p class="dim" id="t14"></p><svg id="g14" height="190" role="img" aria-label="Prontidão diária nos últimos 14 dias"></svg></div>
+<div><h2>Prontidão nos últimos 14 dias</h2><p class="dim" id="t14"></p><svg id="g14" height="190" role="img" aria-label="Prontidão diária nos últimos 14 dias"></svg></div>
 <div><h2>Quilómetros por semana</h2><p class="dim" id="tkm"></p><svg id="gkm" height="190" role="img" aria-label="Quilómetros por semana nas últimas 12 semanas"></svg></div>
 </div></section>
 
@@ -135,7 +135,7 @@ function barras(id,a,{max,forte,rot,min=0}){const s=$(id),w=s.clientWidth,h=+s.g
   return`<path d="M${X} ${b}V${y+r}q0 ${-r} ${r} ${-r}H${X+l-r}q${r} 0 ${r} ${r}V${b}Z" fill="var(--red)" fill-opacity="${on?1:.42}"/>${on&&v.y!=null?`<text x="${cl(X+l/2,16,w-16)}" y="${y-7}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${v.r}</text>`:''}${rot(i)?`<text x="${cl(X+l/2,22,w-22)}" y="${h-5}" text-anchor="middle">${v.x}</text>`:''}<rect x="${i*g}" y="0" width="${g}" height="${h}" fill="transparent" data-t="${v.t}"/>`}).join('')}
 function semanas(){const m=new Map;for(const x of dados){const d=dia(x.d),k=iso(soma(d,-((d.getDay()+6)%7)));m.set(k,(m.get(k)||0)+x.km)}return[...m].slice(-12)}
 function graficos(){
- const u=dados.slice(-14),N=u.map(nota),v=N.filter(x=>x!=null);$('t14').textContent=v.length?`Média de ${Math.round(med(v))}. Mínimo ${Math.min(...v)}, máximo ${Math.max(...v)}.`:'Sem dados.';
+ const u=dados.slice(-14),N=u.map(nota),v=N.filter(x=>x!=null);$('t14').textContent=v.length?`Média de ${Math.round(med(v))}. Mínimo ${Math.min(...v)}, máximo ${Math.max(...v)}.${v.length<N.length?' Sem barra: faltam dados do relógio nessa noite.':''}`:'Sem dados.';
  barras('g14',u.map((x,i)=>({y:N[i],r:N[i],x:curta(x.d),t:`${curta(x.d)}: ${N[i]??'sem dados'}`})),{max:100,forte:i=>i==u.length-1,rot:i=>i==0||i==7||i==u.length-1});
  const s=semanas(),k=s.map(x=>x[1]),ant=k.slice(-5,-1);$('tkm').textContent=`${Math.round(k.at(-1))} km esta semana.`+(ant.length?` Média das ${ant.length} anteriores: ${Math.round(med(ant))} km.`:'');
  barras('gkm',s.map(x=>({y:x[1],r:Math.round(x[1]),x:curta(x[0]),t:`Semana de ${curta(x[0])}: ${Math.round(x[1])} km`})),{max:Math.max(1,...k),forte:i=>i==s.length-1,rot:i=>i==0||i==(s.length>>1)||i==s.length-1});
@@ -159,7 +159,7 @@ function mapa(R){const m=$('mapa');m.hidden=!R.length;if(!R.length)return;const 
  const pt=(p,c)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${c}" stroke="#fff" stroke-width="3"/>`;
  m.innerHTML=`<div class="az">${a}</div><svg viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c23a22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${k}${pt(q.at(-1),'#1f1512')}${pt(q[0],'#2f6b3f')}</svg><small>Verde, partida · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small>`}
 function splits(){const x=TR[it];$('tant').disabled=it>=TR.length-1;$('tseg').disabled=it<=0;$('ttreino').textContent=it?'Treino':'Último treino';if(!x){$('treino').textContent='Ainda sem treinos.';return}
- $('treino').textContent=`${dia(x.d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}: ${f1(x.km)} km em ${tempo(x.min*60)}, a ${ritmo(x.min*60/x.km)} por km${x.fc?`, ${Math.round(x.fc)} bpm`:''}.`;
+ $('treino').textContent=`${dia(x.d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}: ${f1(x.km)} km em ${x.min<60?ritmo(x.min*60):tempo(x.min*60)}, a ${ritmo(x.min*60/x.km)} por km${x.fc?`, ${Math.round(x.fc)} bpm`:''}.`;
  const t=DET[x.id],K=t?.km??[];$('ritmos').hidden=!K.length;mapa(t?.rota??[]);if(!K.length)return;
  const a=K.map(k=>k.s/k.m*1000),n=a.length,u=K.map((k,i)=>k.m<1000?f1(i+k.m/1000):String(i+1)),mi=Math.min(...a),mx=Math.max(...a),m=a.indexOf(mi),e=K.map((k,i)=>`Km ${u[i]}: ${ritmo(a[i])}${k.fc?`, ${k.fc} bpm`:''}`);
  barras('gsplit',a.map((v,i)=>({y:-v,r:ritmo(v),x:u[i],t:e[i]})),{min:-(mx+Math.max(15,(mx-mi)*.5)),max:-mi,forte:i=>i==m,rot:i=>n<10||i%Math.ceil(n/8)==0});
