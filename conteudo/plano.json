@@ -302,7 +302,7 @@
  {
   "ini": "2027-02-08",
   "fase": "Base",
-  "nota": "A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.",
+  "nota": "A tua semana antiga completa. Abre com o teste de lactato e tem a prova de 10 km a 21 de março.",
   "km": 72,
   "dias": [
    {
@@ -352,7 +352,7 @@
  {
   "ini": "2027-02-15",
   "fase": "Base",
-  "nota": "A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.",
+  "nota": "A tua semana antiga completa. Abre com o teste de lactato e tem a prova de 10 km a 21 de março.",
   "km": 88,
   "dias": [
    {
@@ -402,7 +402,7 @@
  {
   "ini": "2027-02-22",
   "fase": "Base",
-  "nota": "A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.",
+  "nota": "A tua semana antiga completa. Abre com o teste de lactato e tem a prova de 10 km a 21 de março.",
   "km": 94,
   "dias": [
    {
@@ -452,7 +452,7 @@
  {
   "ini": "2027-03-01",
   "fase": "Base",
-  "nota": "A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.",
+  "nota": "A tua semana antiga completa. Abre com o teste de lactato e tem a prova de 10 km a 21 de março.",
   "km": 98,
   "dias": [
    {
@@ -502,58 +502,8 @@
  {
   "ini": "2027-03-08",
   "fase": "Base",
-  "nota": "A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.",
-  "km": 80,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 12,
-    "t": "Corrida fácil",
-    "x": "Mobilidade, 10 min"
-   },
-   {
-    "tipo": "ritmo",
-    "km": 12,
-    "t": "Ritmo: 6 km seguidos a 3:55",
-    "x": ""
-   },
-   {
-    "tipo": "qualidade",
-    "km": 12,
-    "t": "4 × 1 km a 3:34, 90 s a trote",
-    "x": "Força, 25 min, depois da corrida"
-   },
-   {
-    "tipo": "facil",
-    "km": 12,
-    "t": "Corrida fácil",
-    "x": "Mobilidade, 35 min"
-   },
-   {
-    "tipo": "descanso",
-    "km": 0,
-    "t": "Descanso",
-    "x": ""
-   },
-   {
-    "tipo": "facil",
-    "km": 12,
-    "t": "Fácil, com 6 retas de 20 s no fim",
-    "x": ""
-   },
-   {
-    "tipo": "longo",
-    "km": 20,
-    "t": "Longo, fácil",
-    "x": ""
-   }
-  ]
- },
- {
-  "ini": "2027-03-15",
-  "fase": "Base",
-  "nota": "A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.",
-  "km": 100,
+  "nota": "A tua semana antiga completa. Abre com o teste de lactato e tem a prova de 10 km a 21 de março.",
+  "km": 90,
   "dias": [
    {
     "tipo": "facil",
@@ -563,96 +513,46 @@
    },
    {
     "tipo": "ritmo",
-    "km": 14,
-    "t": "Ritmo: 9 km seguidos a 3:53–3:48",
+    "km": 13,
+    "t": "Ritmo: 8 km seguidos a 3:55–3:50",
     "x": ""
    },
    {
     "tipo": "qualidade",
     "km": 14,
-    "t": "3 × 3 km a 3:36, 2 min a trote",
+    "t": "3 × 3 km a 3:38, 2 min a trote",
     "x": "Força, 25 min, depois da corrida"
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 10,
     "t": "Corrida fácil",
     "x": "Mobilidade, 35 min"
    },
    {
-    "tipo": "ritmo",
-    "km": 12,
-    "t": "Solta, com os últimos 6 km a 4:05",
+    "tipo": "facil",
+    "km": 10,
+    "t": "Corrida fácil",
     "x": ""
    },
    {
     "tipo": "qualidade",
-    "km": 13,
-    "t": "12 × 400 m a 3:15, 60 s a trote",
+    "km": 12,
+    "t": "10 × 400 m a 3:16, 60 s a trote",
     "x": ""
    },
    {
     "tipo": "longo",
-    "km": 25,
+    "km": 21,
     "t": "Longo, fácil",
     "x": ""
    }
   ]
  },
  {
-  "ini": "2027-03-22",
+  "ini": "2027-03-15",
   "fase": "Base",
-  "nota": "A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.",
-  "km": 106,
-  "dias": [
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil",
-    "x": "Mobilidade, 10 min"
-   },
-   {
-    "tipo": "ritmo",
-    "km": 15,
-    "t": "Ritmo: 10 km seguidos a 3:50–3:46",
-    "x": ""
-   },
-   {
-    "tipo": "qualidade",
-    "km": 15,
-    "t": "5 × 2 km a 3:34, 90 s a trote",
-    "x": "Força, 25 min, depois da corrida"
-   },
-   {
-    "tipo": "facil",
-    "km": 12,
-    "t": "Corrida fácil",
-    "x": "Mobilidade, 35 min"
-   },
-   {
-    "tipo": "ritmo",
-    "km": 13,
-    "t": "Solta, com os últimos 6 km a 4:05",
-    "x": ""
-   },
-   {
-    "tipo": "qualidade",
-    "km": 14,
-    "t": "6 × 800 m a 3:14, 2 min a trote",
-    "x": ""
-   },
-   {
-    "tipo": "longo",
-    "km": 26,
-    "t": "Longo, fácil",
-    "x": ""
-   }
-  ]
- },
- {
-  "ini": "2027-03-29",
-  "fase": "Base",
-  "nota": "A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.",
+  "nota": "A tua semana antiga completa. Abre com o teste de lactato e tem a prova de 10 km a 21 de março.",
   "km": 84,
   "dias": [
    {
@@ -664,7 +564,7 @@
    {
     "tipo": "ritmo",
     "km": 12,
-    "t": "Ritmo: 5 km seguidos a 3:50",
+    "t": "Ritmo: 5 km seguidos a 3:52",
     "x": ""
    },
    {
@@ -694,33 +594,33 @@
    {
     "tipo": "teste",
     "km": 16,
-    "t": "Teste de 10 km. Referência: 34:30",
+    "t": "Prova de 10 km. Referência: 34:50",
     "x": ""
    }
   ]
  },
  {
-  "ini": "2027-04-05",
-  "fase": "Limiar",
-  "nota": "O motor da meia maratona: quartas longas a ritmo controlado. Fecha com um 10 km.",
-  "km": 104,
+  "ini": "2027-03-22",
+  "fase": "Base",
+  "nota": "A tua semana antiga completa. Abre com o teste de lactato e tem a prova de 10 km a 21 de março.",
+  "km": 96,
   "dias": [
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 10,
     "t": "Corrida fácil",
     "x": "Mobilidade, 10 min"
    },
    {
-    "tipo": "ritmo",
-    "km": 14,
-    "t": "Ritmo: 8 km seguidos a 3:50",
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil",
     "x": ""
    },
    {
     "tipo": "qualidade",
-    "km": 15,
-    "t": "4 × 2 km a 3:30, 90 s a trote",
+    "km": 14,
+    "t": "3 × 3 km a 3:35, 2 min a trote",
     "x": "Força, 25 min, depois da corrida"
    },
    {
@@ -738,12 +638,112 @@
    {
     "tipo": "qualidade",
     "km": 13,
-    "t": "12 × 400 m a 3:10, 60 s a trote",
+    "t": "12 × 400 m a 3:14, 60 s a trote",
+    "x": ""
+   },
+   {
+    "tipo": "longo",
+    "km": 23,
+    "t": "Longo, fácil",
+    "x": ""
+   }
+  ]
+ },
+ {
+  "ini": "2027-03-29",
+  "fase": "Base",
+  "nota": "A tua semana antiga completa. Abre com o teste de lactato e tem a prova de 10 km a 21 de março.",
+  "km": 104,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 11,
+    "t": "Corrida fácil",
+    "x": "Mobilidade, 10 min"
+   },
+   {
+    "tipo": "ritmo",
+    "km": 15,
+    "t": "Ritmo: 10 km seguidos a 3:50–3:46",
+    "x": ""
+   },
+   {
+    "tipo": "qualidade",
+    "km": 15,
+    "t": "5 × 2 km a 3:33, 90 s a trote",
+    "x": "Força, 25 min, depois da corrida"
+   },
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil",
+    "x": "Mobilidade, 35 min"
+   },
+   {
+    "tipo": "ritmo",
+    "km": 12,
+    "t": "Solta, com os últimos 6 km a 4:05",
+    "x": ""
+   },
+   {
+    "tipo": "qualidade",
+    "km": 13,
+    "t": "6 × 800 m a 3:13, 2 min a trote",
     "x": ""
    },
    {
     "tipo": "longo",
     "km": 26,
+    "t": "Longo, fácil",
+    "x": ""
+   }
+  ]
+ },
+ {
+  "ini": "2027-04-05",
+  "fase": "Limiar",
+  "nota": "O motor da meia maratona: quartas longas a ritmo controlado. Fecha com um 10 km.",
+  "km": 90,
+  "dias": [
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil",
+    "x": "Mobilidade, 10 min"
+   },
+   {
+    "tipo": "ritmo",
+    "km": 12,
+    "t": "Ritmo: 6 km seguidos a 3:50",
+    "x": ""
+   },
+   {
+    "tipo": "qualidade",
+    "km": 14,
+    "t": "4 × 2 km a 3:30, 90 s a trote",
+    "x": "Força, 25 min, depois da corrida"
+   },
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil",
+    "x": "Mobilidade, 35 min"
+   },
+   {
+    "tipo": "facil",
+    "km": 10,
+    "t": "Corrida fácil",
+    "x": ""
+   },
+   {
+    "tipo": "facil",
+    "km": 10,
+    "t": "Fácil, com 6 retas de 20 s no fim",
+    "x": ""
+   },
+   {
+    "tipo": "longo",
+    "km": 20,
     "t": "Longo, fácil",
     "x": ""
    }

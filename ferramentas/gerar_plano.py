@@ -10,7 +10,7 @@ from pathlib import Path
 INICIO, PROVA, MINIMO = date(2026, 12, 28), date(2027, 9, 19), 10
 FASES = [
     ('Regresso', 6, 'Voltar a habituar pernas e tendões. As séries entram na terceira semana e o ritmo na quinta.'),
-    ('Base', 8, 'A tua semana antiga completa. Abre com o teste de lactato e fecha com um 10 km.'),
+    ('Base', 8, 'A tua semana antiga completa. Abre com o teste de lactato e tem a prova de 10 km a 21 de março.'),
     ('Limiar', 8, 'O motor da meia maratona: quartas longas a ritmo controlado. Fecha com um 10 km.'),
     ('Velocidade', 6, 'Tornar 3:19 confortável. As séries rápidas passam para quarta, o limiar para sábado.'),
     ('Específico', 8, 'Quartas ao ritmo de 1h10, em blocos cada vez mais longos.'),
@@ -34,12 +34,12 @@ S = [
     [(10, F), (13, RIT(8, '4:00–3:55')), (13, '5 × 5 min a 3:40, 90 s a trote'), (10, F), (10, SEX(3, '4:10')), (12, '12 × 300 m a 3:20, 60 s a trote'), (20, L)],
     [(10, F), (13, RIT(8, '3:58–3:53')), (14, '4 × 2 km a 3:40, 90 s a trote'), (12, F), (10, SEX(4, '4:10')), (13, '10 × 400 m a 3:18, 60 s a trote'), (22, L)],
     [(10, F), (14, RIT(9, '3:55–3:50')), (14, '5 × 1600 m a 3:36, 90 s a trote'), (12, F), (11, SEX(5, '4:08')), (13, '8 × 600 m a 3:20, 90 s a trote'), (24, L)],
-    [(12, F), (12, RIT(6, '3:55')), (12, '4 × 1 km a 3:34, 90 s a trote'), (12, F), (0, O), (12, R), (20, L)],
-    [(10, F), (14, RIT(9, '3:53–3:48')), (14, '3 × 3 km a 3:36, 2 min a trote'), (12, F), (12, SEX(6, '4:05')), (13, '12 × 400 m a 3:15, 60 s a trote'), (25, L)],
-    [(11, F), (15, RIT(10, '3:50–3:46')), (15, '5 × 2 km a 3:34, 90 s a trote'), (12, F), (13, SEX(6, '4:05')), (14, '6 × 800 m a 3:14, 2 min a trote'), (26, L)],
-    [(12, F), (12, RIT(5, '3:50')), (12, '6 × 400 m a 3:15, 90 s a trote'), (12, F), (10, F), (10, R), (16, 'Teste de 10 km. Referência: 34:30')],
+    [(10, F), (13, RIT(8, '3:55–3:50')), (14, '3 × 3 km a 3:38, 2 min a trote'), (10, F), (10, F), (12, '10 × 400 m a 3:16, 60 s a trote'), (21, L)],
+    [(12, F), (12, RIT(5, '3:52')), (12, '6 × 400 m a 3:15, 90 s a trote'), (12, F), (10, F), (10, R), (16, 'Prova de 10 km. Referência: 34:50')],
+    [(10, F), (12, F), (14, '3 × 3 km a 3:35, 2 min a trote'), (12, F), (12, SEX(6, '4:05')), (13, '12 × 400 m a 3:14, 60 s a trote'), (23, L)],
+    [(11, F), (15, RIT(10, '3:50–3:46')), (15, '5 × 2 km a 3:33, 90 s a trote'), (12, F), (12, SEX(6, '4:05')), (13, '6 × 800 m a 3:13, 2 min a trote'), (26, L)],
     # Limiar
-    [(12, F), (14, RIT(8, '3:50')), (15, '4 × 2 km a 3:30, 90 s a trote'), (12, F), (12, SEX(6, '4:05')), (13, '12 × 400 m a 3:10, 60 s a trote'), (26, L)],
+    [(12, F), (12, RIT(6, '3:50')), (14, '4 × 2 km a 3:30, 90 s a trote'), (12, F), (10, F), (10, R), (20, L)],
     [(11, F), (15, RIT(10, '3:50–3:46')), (15, '3 × 3 km a 3:30, 2 min a trote'), (13, F), (13, SEX(6, '4:03')), (14, '8 × 600 m a 3:10, 90 s a trote'), (27, L)],
     [(12, F), (15, RIT(10, '3:48–3:45')), (16, '2 × 5 km a 3:30, 3 min a trote'), (13, F), (13, SEX(7, '4:02')), (15, '6 × 800 m a 3:10, 2 min a trote'), (28, L)],
     [(12, F), (12, F), (14, LAC), (14, F), (0, O), (14, R), (22, L)],
