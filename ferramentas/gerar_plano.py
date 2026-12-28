@@ -3,9 +3,10 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
+MINIMO = 10  # km de cada corrida, exceto na semana da prova
 R = '6 retas de 20 s no fim'
 FASES = [
-    ('Regresso', 6, 'Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.'),
+    ('Regresso', 6, '6 dias por semana, sempre com 10 km ou mais. Duas semanas só de corrida fácil, depois subidas e ritmo.'),
     ('Base', 8, 'Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.'),
     ('Limiar', 8, 'O motor da meia maratona: blocos longos a ritmo controlado. Termina com um 10 km.'),
     ('Velocidade', 6, 'Tornar 3:19 confortável, com séries mais rápidas do que a prova.'),
@@ -15,19 +16,19 @@ FASES = [
 # total, (terça km, texto), (quinta km, texto), domingo km, texto do domingo. Texto None = corrida fácil.
 S = [
     None,
-    (55, (8, 'Fácil, com ' + R), (9, '8 × 30 s em subida, a descer a trote'), 13, None),
-    (63, (10, '10 × 1 min rápido, 1 min lento'), (10, '10 × 45 s em subida, a descer a trote'), 15, None),
-    (54, (8, 'Fácil, com ' + R), (9, '6 × 1 min rápido, 1 min lento'), 13, None),
-    (70, (11, '3 × 8 min a 3:45–3:40, 2 min a trote'), (11, '12 × 1 min rápido, 1 min lento'), 17, None),
-    (78, (12, '5 × 5 min a 3:40, 90 s a trote'), (11, '10 × 45 s em subida, a descer a trote'), 19, None),
+    (66, (10, None), (10, 'Fácil, com ' + R), 14, None),
+    (70, (10, '10 × 1 min rápido, 1 min lento'), (10, '8 × 30 s em subida, a descer a trote'), 16, None),
+    (62, (10, 'Fácil, com ' + R), (10, '6 × 1 min rápido, 1 min lento'), 12, None),
+    (75, (11, '3 × 8 min a 3:45–3:40, 2 min a trote'), (11, '12 × 1 min rápido, 1 min lento'), 18, None),
+    (80, (12, '5 × 5 min a 3:40, 90 s a trote'), (11, '10 × 45 s em subida, a descer a trote'), 20, None),
     (84, (13, '4 × 8 min a 3:40–3:35, 2 min a trote'), (12, '8 × 2 min a 3:25, 90 s a trote'), 21, None),
-    (68, (10, '6 × 1 min rápido, 1 min lento'), (10, 'Fácil, com ' + R), 17, None),
+    (70, (10, '6 × 1 min rápido, 1 min lento'), (10, 'Fácil, com ' + R), 17, None),
     (90, (14, '3 × 10 min a 3:38–3:33, 2 min a trote'), (12, '12 × 45 s em subida, a descer a trote'), 22, None),
     (96, (14, '25 min seguidos a 3:38–3:33'), (13, '6 × 3 min a 3:22, 2 min a trote'), 24, None),
     (100, (15, '2 × 15 min a 3:36–3:31, 3 min a trote'), (13, '10 × 400 m a 3:12, 60 s a trote'), 25, None),
     (80, (10, '4 × 1 km a 3:32, 90 s a trote'), (10, 'Fácil, com ' + R), 20, None),
     (104, (15, '5 × 1600 m a 3:32, 90 s a trote'), (14, '6 × 800 m a 3:14, 2 min a trote'), 26, None),
-    (82, (10, '6 × 1 min rápido, 1 min lento'), (9, 'Fácil, com ' + R), 16, 'Teste de 10 km. Referência: 34:30'),
+    (82, (10, '6 × 1 min rápido, 1 min lento'), (10, 'Fácil, com ' + R), 16, 'Teste de 10 km. Referência: 34:30'),
     (104, (15, '4 × 2 km a 3:30, 90 s a trote'), (14, '12 × 400 m a 3:10, 60 s a trote'), 26, None),
     (108, (16, '3 × 3 km a 3:30, 2 min a trote'), (14, '8 × 600 m a 3:10, 90 s a trote'), 27, None),
     (112, (16, '2 × 5 km a 3:30, 3 min a trote'), (15, '6 × 800 m a 3:10, 2 min a trote'), 28, 'Longo, com os últimos 5 km a 3:50'),
@@ -63,14 +64,16 @@ def tipo(t):
 
 def semana(i, s):
     if i == 0:
-        return [D('facil', 11, FACIL), D('facil', 6, FACIL), D('facil', 8, FACIL), D('facil', 5, 'Fácil, com ' + R), FOLGA, D('facil', 6, FACIL), D('longo', 11, 'Longo, fácil')]
+        return [D('facil', 11, FACIL), D('facil', 10, FACIL), D('facil', 10, FACIL), D('facil', 10, 'Fácil, com ' + R), FOLGA, D('facil', 10, FACIL), D('longo', 12, 'Longo, fácil')]
     if i == len(S) - 1:
         return [D('facil', 8, FACIL), D('qualidade', 10, '3 × 1 km a 3:19, 2 min a trote'), D('facil', 8, FACIL),
                 D('facil', 6, 'Fácil, com ' + R), FOLGA, D('facil', 4, 'Solto, com 4 retas'), D('prova', 21.1, 'Meia Maratona de Copenhaga. Objetivo: 1h09:59')]
     total, (k2, t2), (k4, t4), k7, t7 = s
-    pesos = [1, 1.25, 0, 0.95] if i < 8 else [0.9, 1.25, 0.9, 0.95]  # segunda, quarta, sexta, sábado
+    pesos = [1, 1.25, 0, 0.95] if i < 8 or i == 36 else [0.9, 1.25, 0.9, 0.95]  # segunda, quarta, sexta, sábado
     resto = total - k2 - k4 - k7
-    f = [int(resto * p / sum(pesos)) for p in pesos]
+    extra = resto - MINIMO * sum(p > 0 for p in pesos)
+    assert extra >= 0, (i + 1, extra)
+    f = [MINIMO + int(extra * p / sum(pesos)) if p else 0 for p in pesos]
     f[1] += resto - sum(f)
     seg, qua, sex, sab = [D('facil', k, FACIL + (', se quiseres em duas partes' if k >= 16 else '')) if k else FOLGA for k in f]
     dom = D('longo', k7, t7 or 'Longo, fácil') if not t7 or t7.startswith('Longo') else D('teste', k7, t7)

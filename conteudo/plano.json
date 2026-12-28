@@ -2,8 +2,8 @@
  {
   "ini": "2026-12-28",
   "fase": "Regresso",
-  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
-  "km": 47,
+  "nota": "6 dias por semana, sempre com 10 km ou mais. Duas semanas só de corrida fácil, depois subidas e ritmo.",
+  "km": 63,
   "dias": [
    {
     "tipo": "facil",
@@ -12,17 +12,17 @@
    },
    {
     "tipo": "facil",
-    "km": 6,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 8,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 5,
+    "km": 10,
     "t": "Fácil, com 6 retas de 20 s no fim"
    },
    {
@@ -32,12 +32,12 @@
    },
    {
     "tipo": "facil",
-    "km": 6,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
-    "km": 11,
+    "km": 12,
     "t": "Longo, fácil"
    }
   ]
@@ -45,28 +45,28 @@
  {
   "ini": "2027-01-04",
   "fase": "Regresso",
-  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
-  "km": 55,
+  "nota": "6 dias por semana, sempre com 10 km ou mais. Duas semanas só de corrida fácil, depois subidas e ritmo.",
+  "km": 66,
   "dias": [
    {
     "tipo": "facil",
-    "km": 7,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 8,
+    "km": 10,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 12,
+    "t": "Corrida fácil"
+   },
+   {
+    "tipo": "facil",
+    "km": 10,
     "t": "Fácil, com 6 retas de 20 s no fim"
-   },
-   {
-    "tipo": "facil",
-    "km": 11,
-    "t": "Corrida fácil"
-   },
-   {
-    "tipo": "qualidade",
-    "km": 9,
-    "t": "8 × 30 s em subida, a descer a trote"
    },
    {
     "tipo": "descanso",
@@ -75,12 +75,12 @@
    },
    {
     "tipo": "facil",
-    "km": 7,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
-    "km": 13,
+    "km": 14,
     "t": "Longo, fácil"
    }
   ]
@@ -88,12 +88,12 @@
  {
   "ini": "2027-01-11",
   "fase": "Regresso",
-  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
-  "km": 63,
+  "nota": "6 dias por semana, sempre com 10 km ou mais. Duas semanas só de corrida fácil, depois subidas e ritmo.",
+  "km": 70,
   "dias": [
    {
     "tipo": "facil",
-    "km": 8,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -109,7 +109,7 @@
    {
     "tipo": "qualidade",
     "km": 10,
-    "t": "10 × 45 s em subida, a descer a trote"
+    "t": "8 × 30 s em subida, a descer a trote"
    },
    {
     "tipo": "descanso",
@@ -118,12 +118,12 @@
    },
    {
     "tipo": "facil",
-    "km": 8,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
-    "km": 15,
+    "km": 16,
     "t": "Longo, fácil"
    }
   ]
@@ -131,17 +131,17 @@
  {
   "ini": "2027-01-18",
   "fase": "Regresso",
-  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
-  "km": 54,
+  "nota": "6 dias por semana, sempre com 10 km ou mais. Duas semanas só de corrida fácil, depois subidas e ritmo.",
+  "km": 62,
   "dias": [
    {
     "tipo": "facil",
-    "km": 7,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 8,
+    "km": 10,
     "t": "Fácil, com 6 retas de 20 s no fim"
    },
    {
@@ -151,7 +151,7 @@
    },
    {
     "tipo": "qualidade",
-    "km": 9,
+    "km": 10,
     "t": "6 × 1 min rápido, 1 min lento"
    },
    {
@@ -161,12 +161,12 @@
    },
    {
     "tipo": "facil",
-    "km": 7,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
-    "km": 13,
+    "km": 12,
     "t": "Longo, fácil"
    }
   ]
@@ -174,12 +174,12 @@
  {
   "ini": "2027-01-25",
   "fase": "Regresso",
-  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
-  "km": 70,
+  "nota": "6 dias por semana, sempre com 10 km ou mais. Duas semanas só de corrida fácil, depois subidas e ritmo.",
+  "km": 75,
   "dias": [
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -204,12 +204,12 @@
    },
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
-    "km": 17,
+    "km": 18,
     "t": "Longo, fácil"
    }
   ]
@@ -217,12 +217,12 @@
  {
   "ini": "2027-02-01",
   "fase": "Regresso",
-  "nota": "Retomar os quilómetros depressa, 6 dias por semana. Subidas já na segunda semana, ritmo a partir da terceira.",
-  "km": 78,
+  "nota": "6 dias por semana, sempre com 10 km ou mais. Duas semanas só de corrida fácil, depois subidas e ritmo.",
+  "km": 80,
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -232,7 +232,7 @@
    },
    {
     "tipo": "facil",
-    "km": 15,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
@@ -247,12 +247,12 @@
    },
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
     "tipo": "longo",
-    "km": 19,
+    "km": 20,
     "t": "Longo, fácil"
    }
   ]
@@ -265,7 +265,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -275,8 +275,8 @@
    },
    {
     "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 14,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
@@ -290,7 +290,7 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -304,11 +304,11 @@
   "ini": "2027-02-15",
   "fase": "Base",
   "nota": "Subir os quilómetros e reabrir os ritmos médios. Termina com um teste de 10 km.",
-  "km": 68,
+  "km": 70,
   "dias": [
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -333,7 +333,7 @@
    },
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -351,7 +351,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -361,7 +361,7 @@
    },
    {
     "tipo": "facil",
-    "km": 15,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -371,12 +371,12 @@
    },
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -394,7 +394,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -404,7 +404,7 @@
    },
    {
     "tipo": "facil",
-    "km": 15,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -414,12 +414,12 @@
    },
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -437,7 +437,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -447,8 +447,8 @@
    },
    {
     "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 14,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
@@ -457,7 +457,7 @@
    },
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -480,7 +480,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -490,7 +490,7 @@
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -500,12 +500,12 @@
    },
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 10,
     "t": "Corrida fácil"
    },
    {
@@ -523,7 +523,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -533,8 +533,8 @@
    },
    {
     "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 13,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
@@ -543,12 +543,12 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -566,7 +566,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -576,17 +576,17 @@
    },
    {
     "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
-   },
-   {
-    "tipo": "facil",
-    "km": 9,
-    "t": "Fácil, com 6 retas de 20 s no fim"
+    "km": 13,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
     "km": 10,
+    "t": "Fácil, com 6 retas de 20 s no fim"
+   },
+   {
+    "tipo": "facil",
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -609,7 +609,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -619,8 +619,8 @@
    },
    {
     "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 13,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
@@ -629,12 +629,12 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -652,7 +652,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -662,8 +662,8 @@
    },
    {
     "tipo": "facil",
-    "km": 17,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 15,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
@@ -672,7 +672,7 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -695,7 +695,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -705,7 +705,7 @@
    },
    {
     "tipo": "facil",
-    "km": 19,
+    "km": 16,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -715,12 +715,12 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
@@ -738,7 +738,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -748,7 +748,7 @@
    },
    {
     "tipo": "facil",
-    "km": 15,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -758,12 +758,12 @@
    },
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 10,
+    "km": 11,
     "t": "Corrida fácil"
    },
    {
@@ -781,7 +781,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
@@ -791,8 +791,8 @@
    },
    {
     "tipo": "facil",
-    "km": 18,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 15,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
@@ -801,12 +801,12 @@
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
@@ -824,7 +824,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
@@ -834,7 +834,7 @@
    },
    {
     "tipo": "facil",
-    "km": 20,
+    "km": 17,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -844,12 +844,12 @@
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -867,7 +867,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -877,7 +877,7 @@
    },
    {
     "tipo": "facil",
-    "km": 19,
+    "km": 16,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -887,12 +887,12 @@
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -910,7 +910,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -920,8 +920,8 @@
    },
    {
     "tipo": "facil",
-    "km": 17,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 14,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
@@ -930,12 +930,12 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -953,7 +953,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
@@ -963,7 +963,7 @@
    },
    {
     "tipo": "facil",
-    "km": 19,
+    "km": 17,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -973,7 +973,7 @@
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
@@ -996,7 +996,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1006,7 +1006,7 @@
    },
    {
     "tipo": "facil",
-    "km": 20,
+    "km": 18,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1016,7 +1016,7 @@
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1039,7 +1039,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1049,7 +1049,7 @@
    },
    {
     "tipo": "facil",
-    "km": 21,
+    "km": 18,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1059,12 +1059,12 @@
    },
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1082,7 +1082,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -1092,8 +1092,8 @@
    },
    {
     "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 13,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
@@ -1102,12 +1102,12 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -1125,7 +1125,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1135,7 +1135,7 @@
    },
    {
     "tipo": "facil",
-    "km": 21,
+    "km": 19,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1145,7 +1145,7 @@
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1168,7 +1168,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1178,7 +1178,7 @@
    },
    {
     "tipo": "facil",
-    "km": 21,
+    "km": 18,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1188,12 +1188,12 @@
    },
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1211,7 +1211,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1221,7 +1221,7 @@
    },
    {
     "tipo": "facil",
-    "km": 22,
+    "km": 20,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1231,7 +1231,7 @@
    },
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1254,7 +1254,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1264,7 +1264,7 @@
    },
    {
     "tipo": "facil",
-    "km": 21,
+    "km": 18,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1274,12 +1274,12 @@
    },
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1297,7 +1297,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -1307,8 +1307,8 @@
    },
    {
     "tipo": "facil",
-    "km": 17,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 14,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
@@ -1317,12 +1317,12 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -1340,7 +1340,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1350,7 +1350,7 @@
    },
    {
     "tipo": "facil",
-    "km": 21,
+    "km": 19,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1360,7 +1360,7 @@
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1383,7 +1383,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1393,7 +1393,7 @@
    },
    {
     "tipo": "facil",
-    "km": 21,
+    "km": 19,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1403,7 +1403,7 @@
    },
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1426,7 +1426,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1436,7 +1436,7 @@
    },
    {
     "tipo": "facil",
-    "km": 21,
+    "km": 19,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1446,7 +1446,7 @@
    },
    {
     "tipo": "facil",
-    "km": 14,
+    "km": 15,
     "t": "Corrida fácil"
    },
    {
@@ -1469,7 +1469,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
@@ -1479,7 +1479,7 @@
    },
    {
     "tipo": "facil",
-    "km": 20,
+    "km": 17,
     "t": "Corrida fácil, se quiseres em duas partes"
    },
    {
@@ -1489,12 +1489,12 @@
    },
    {
     "tipo": "facil",
-    "km": 12,
+    "km": 13,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1512,7 +1512,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -1522,8 +1522,8 @@
    },
    {
     "tipo": "facil",
-    "km": 16,
-    "t": "Corrida fácil, se quiseres em duas partes"
+    "km": 13,
+    "t": "Corrida fácil"
    },
    {
     "tipo": "qualidade",
@@ -1532,12 +1532,12 @@
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
     "tipo": "facil",
-    "km": 11,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -1555,7 +1555,7 @@
   "dias": [
    {
     "tipo": "facil",
-    "km": 8,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
@@ -1565,7 +1565,7 @@
    },
    {
     "tipo": "facil",
-    "km": 13,
+    "km": 14,
     "t": "Corrida fácil"
    },
    {
@@ -1574,13 +1574,13 @@
     "t": "6 × 400 m a 3:08, 90 s a trote"
    },
    {
-    "tipo": "facil",
-    "km": 8,
-    "t": "Corrida fácil"
+    "tipo": "descanso",
+    "km": 0,
+    "t": "Descanso"
    },
    {
     "tipo": "facil",
-    "km": 9,
+    "km": 12,
     "t": "Corrida fácil"
    },
    {
