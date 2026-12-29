@@ -11,7 +11,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--pista)}body{margin:0;color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding:calc(env(safe-area-inset-top) + 14px) max(14px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 112px) max(14px,env(safe-area-inset-left))}
 body::before{content:"";position:fixed;z-index:8;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--pista)}
-#fundo{position:fixed;z-index:-1;inset:0;width:100%;height:100%;height:100lvh}#fundo g{fill:none;stroke:var(--linhas);stroke-width:3}
+#fundo,#fundopc{position:fixed;z-index:-1;inset:0;width:100%;height:100%;height:100lvh}#fundo g,#fundopc g{fill:none;stroke:var(--linhas);stroke-width:3}
 h1,h2,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
 h1{font-size:30px}h2{font-size:26px}h3{margin:26px 0 0;font-size:16px;font-weight:600}p{margin:0;max-width:68ch}.n{font-size:44px}.dim{color:var(--dim)}small{font-size:14px}
 svg{display:block;width:100%}svg text{fill:var(--dim);font:13px Barlow,sans-serif}
@@ -19,7 +19,7 @@ button,summary,input,textarea{font:inherit;color:inherit}:focus-visible{outline:
 button{min-height:44px;padding:8px 18px;border:0;background:#ffffff2b;border-radius:999px;cursor:pointer}button.p{background:#fff;color:var(--bg);font-weight:600}
 .g,nav{background:var(--vidro);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 10px 24px #0000002e}
 .g{border-radius:24px;padding:18px 16px}.o{background:var(--solido)}
-.topo,.v{max-width:1080px;margin:0 auto}.topo{display:flex;align-items:center;gap:12px;margin-bottom:12px}.topo p{max-width:none;margin-right:auto;padding:0 18px;line-height:48px;border-radius:999px;font-weight:600}
+.topo,.v{max-width:1200px;margin:0 auto}.topo{display:flex;align-items:center;gap:12px;margin-bottom:12px}.topo p{max-width:none;margin-right:auto;padding:0 18px;line-height:48px;border-radius:999px;font-weight:600}
 .topo button{width:48px;height:48px;padding:12px}.vd,.topo button{background:var(--vidro);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 .v{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}@media(min-width:900px){.v{grid-template-columns:repeat(2,minmax(0,1fr))}.l{grid-column:1/-1}}
 nav{position:fixed;z-index:7;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));max-width:420px;margin:auto;display:flex;justify-content:space-around;padding:8px;border-radius:999px}
@@ -51,15 +51,23 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 #dica{position:fixed;z-index:9;pointer-events:none;background:#fff;color:var(--bg);padding:6px 10px;border-radius:10px;font-size:14px;max-width:230px}
 @media(prefers-reduced-transparency:reduce){.g,nav,.vd,.topo button{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Computador: pista deitada, barra em cima e cartões lado a lado. */
+#fundopc{display:none}
+@media(min-width:1100px){#fundo{display:none}#fundopc{display:block}body{padding-bottom:40px}.topo{margin-bottom:20px}.v{gap:16px}.g{padding:22px 24px}
+nav{top:10px;bottom:auto;max-width:480px;padding:4px}nav button{flex-direction:row;gap:8px;max-width:none;min-height:48px;font-size:15px}
+#v-hoje>*{align-self:stretch}#v-hoje>.pc1{grid-column:auto;order:-2}#v-hoje>.pc2{order:-1}#fat{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#fat li{padding:18px 20px}
+#v-hoje>.pc3{grid-column:1/-1}.pc3 #lista{display:flex;flex-wrap:wrap;gap:0 32px}.pc3 #lista label{border:0}
+#v-treino:has(#ritmos:not([hidden])) .l{grid-column:auto}#mapa{height:440px}}
 </style></head><body>
 <svg id="fundo" viewBox="0 0 380 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="120" y="150" width="190" height="400" rx="95" fill="var(--relva)"/><g><rect x="120" y="150" width="190" height="400" rx="95"/><rect x="92" y="122" width="246" height="456" rx="123"/><rect x="64" y="94" width="302" height="512" rx="151"/><rect x="36" y="66" width="358" height="568" rx="179"/><rect x="8" y="38" width="414" height="624" rx="207"/><rect x="-20" y="10" width="470" height="680" rx="235"/><rect x="-48" y="-18" width="526" height="736" rx="263"/><rect x="-76" y="-46" width="582" height="792" rx="291"/></g><path d="M215 550V760" stroke="#ffd23f" stroke-width="5"/></svg>
+<svg id="fundopc" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="330" y="290" width="780" height="320" rx="160" fill="var(--relva)"/><g><rect x="330" y="290" width="780" height="320" rx="160"/><rect x="284" y="244" width="872" height="412" rx="206"/><rect x="238" y="198" width="964" height="504" rx="252"/><rect x="192" y="152" width="1056" height="596" rx="298"/><rect x="146" y="106" width="1148" height="688" rx="344"/><rect x="100" y="60" width="1240" height="780" rx="390"/><rect x="54" y="14" width="1332" height="872" rx="436"/><rect x="8" y="-32" width="1424" height="964" rx="482"/><rect x="-38" y="-78" width="1516" height="1056" rx="528"/></g><path d="M950 610V990" stroke="#ffd23f" stroke-width="5"/></svg>
 <header class="topo"><p id="hoje" class="vd"></p><button data-ir="definicoes" aria-label="Definições"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M12 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 12h2M10 12h10M6 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 18h11M19 18h1M15 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></button></header>
 <main>
 <div class="v" id="v-hoje">
-<section class="g l"><div class="pr"><div class="n" id="nota"></div><div><small>Prontidão, em 100</small><h1 id="veredito">Prontidão de hoje</h1></div></div><span class="m"><i id="mnota"></i></span><p id="porque" style="margin-top:12px"></p></section>
+<section class="g l pc1"><div class="pr"><div class="n" id="nota"></div><div><small>Prontidão, em 100</small><h1 id="veredito">Prontidão de hoje</h1></div></div><span class="m"><i id="mnota"></i></span><p id="porque" style="margin-top:12px"></p></section>
 <ol id="fat" class="l"></ol>
-<section class="g"><h2>Treino de hoje</h2><div class="lado"><div><small>Planeado</small><div id="hp"></div></div><div><small>Feito</small><div id="hf"></div></div></div><p id="hplano"></p></section>
-<section class="g"><h2>Lista de hoje</h2><div id="lista" style="margin-top:8px"></div><small class="dim" id="guardar" role="status"></small></section>
+<section class="g pc2"><h2>Treino de hoje</h2><div class="lado"><div><small>Planeado</small><div id="hp"></div></div><div><small>Feito</small><div id="hf"></div></div></div><p id="hplano"></p></section>
+<section class="g pc3"><h2>Lista de hoje</h2><div id="lista" style="margin-top:8px"></div><small class="dim" id="guardar" role="status"></small></section>
 <section class="g l" style="padding:12px 16px"><small id="origem"></small></section>
 </div>
 
