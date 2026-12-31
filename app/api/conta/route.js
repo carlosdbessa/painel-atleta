@@ -1,7 +1,7 @@
 import { db, ok } from '@/lib/db';
 import { comSessao } from '@/lib/sessao';
 import { Aviso, abrirSessao, confere, contaAtual, criarConvite, emailLimpo, fecharSessao, gastarConvite, lerConvite, passwordNova, resumir, soltarConvite, texto, travao } from '@/lib/contas';
-import { diaValido, limparFeito, limparRitmos, limparTreino } from '@/lib/equipa';
+import { diaValido, limparDetalhe, limparFeito, limparRitmos, limparTreino } from '@/lib/equipa';
 import { enviar } from '@/lib/email';
 import { hoje, somar } from '@/lib/datas';
 
@@ -157,7 +157,13 @@ const ACOES = {
   async registar(b) {
     const c = await sou('atleta'), h = hoje();
     if (!diaValido(String(b.dia)) || b.dia > h || b.dia < somar(h, -63)) throw new Aviso('Só podes registar treinos dos últimos dois meses.');
-    await ok(T('feitos').upsert({ atleta_id: c.id, dia: b.dia, ...limparFeito(b) }));
+    const linha = { atleta_id: c.id, dia: b.dia, ...limparFeito(b) }, detalhe = limparDetalhe(b.detalhe);
+    // Sem ficheiro novo, o detalhe já guardado fica como está.
+    const r = await T('feitos').upsert(detalhe ? { ...linha, detalhe } : linha);
+    if (r.error && detalhe && /detalhe/.test(r.error.message)) {
+      console.error('Falta a coluna detalhe: corre o supabase/contas.sql.');
+      await ok(T('feitos').upsert(linha));
+    } else if (r.error) throw new Error('Supabase: ' + r.error.message);
   },
   async apagarTreino(b) {
     const c = await sou('atleta');

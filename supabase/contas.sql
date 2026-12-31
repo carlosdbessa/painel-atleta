@@ -1,4 +1,4 @@
--- Contas de treinador e atleta. Cola no SQL Editor do Supabase e corre uma vez.
+-- Contas de treinador e atleta. Cola no SQL Editor do Supabase e corre. Podes repetir sem perder dados.
 -- Só cria tabelas com o prefixo painel_: não toca em mais nenhuma, nem usa as contas (auth) do projeto.
 create table if not exists public.painel_contas (
   id uuid primary key default gen_random_uuid(),
@@ -42,6 +42,8 @@ create table if not exists public.painel_feitos (
   nota text,
   primary key (atleta_id, dia)
 );
+-- Voltas e quilómetros lidos do ficheiro do relógio, sem o percurso.
+alter table public.painel_feitos add column if not exists detalhe jsonb;
 create table if not exists public.painel_tentativas (
   id bigint generated always as identity primary key,
   chave text not null,
