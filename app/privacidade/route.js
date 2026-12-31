@@ -1,13 +1,13 @@
-import { pagina, seguro } from '@/lib/paginas';
+import { CONTACTO, pagina } from '@/lib/paginas';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export function GET() {
-  const mail = process.env.CONTACTO_EMAIL?.trim();
-  return pagina('Os teus dados', `<h1>Os teus dados</h1><p>Esta app está em fase de testes. O responsável é Carlos Bessa${mail ? `: <a href="mailto:${seguro(mail)}">${seguro(mail)}</a>` : ''}.</p>
+  return pagina('Os teus dados', `<p><a href="/privacy">English</a></p><h1>Os teus dados</h1><p>running.carlosbessa.pt é uma app de treino em fase de testes. O responsável pelos dados é Carlos Bessa, Porto, Portugal: <a href="mailto:${CONTACTO}">${CONTACTO}</a>.</p>
 <h2>O que guardamos</h2><p>Nome, email, password cifrada, objetivo, prova, plano de treino e os treinos que registas: distância, tempo, frequência cardíaca, esforço e notas. Quando importas um ficheiro do relógio, lemos o resumo e não guardamos o ficheiro nem o percurso.</p>
-<h2>Quem vê</h2><p>Tu, o treinador que autorizaste e o responsável pela app, que gere a base de dados. Os dados não são vendidos nem usados para publicidade.</p>
-<h2>Porque podemos</h2><p>Frequência cardíaca e esforço são dados de saúde. Só os tratamos com a autorização que dás ao criar a conta. Podes retirá-la no separador Conta, e o treinador deixa logo de ver.</p>
-<h2>Onde estão e até quando</h2><p>Na Supabase (base de dados), na Vercel (alojamento) e, se o convite seguir por email, na Resend (envio). Ficam guardados até apagares a conta, no separador Conta: apaga tudo de imediato. As cópias de segurança destes serviços podem durar mais uns dias.</p>
-<h2>Os teus direitos</h2><p>Podes ver, corrigir e apagar os teus dados na app, pedir uma cópia ao responsável e apresentar queixa à CNPD.</p><p><a href="/conta">Voltar</a></p>`);
+<h2>Garmin</h2><p>A ligação à Garmin ainda não está disponível para contas de atleta. Quando estiver, só recebemos dados se ligares a tua conta e autorizares, na própria Garmin. Serão os teus treinos e, se aceitares, sono, variabilidade e frequência cardíaca em repouso, usados apenas para te mostrar o treino e a recuperação, a ti e ao teu treinador. Podes desligar quando quiseres.</p>
+<h2>Quem vê</h2><p>Tu, o treinador que autorizaste e o responsável pela app, que gere a base de dados. Os dados não são vendidos, não são usados para publicidade e não são enviados a serviços de inteligência artificial.</p>
+<h2>Porque podemos</h2><p>Frequência cardíaca, sono e esforço são dados de saúde. Só os tratamos com a autorização que dás. Podes retirá-la no separador Conta, e o treinador deixa logo de ver.</p>
+<h2>Onde estão e até quando</h2><p>Na Supabase (base de dados, na Irlanda), na Vercel (alojamento) e, se o convite seguir por email, na Resend (envio). Alguns destes serviços são empresas dos Estados Unidos. Os dados ficam guardados até apagares a conta, no separador Conta: apaga tudo de imediato. As cópias de segurança destes serviços podem durar mais uns dias.</p>
+<h2>Os teus direitos</h2><p>Podes ver, corrigir e apagar os teus dados na app, pedir uma cópia por email e apresentar queixa à CNPD.</p><p>Atualizado a 31/12/2026. <a href="/conta">Entrar</a></p>`);
 }

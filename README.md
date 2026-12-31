@@ -76,6 +76,6 @@ npm run dev
 Variáveis opcionais no Vercel (sem elas, a app mostra o link do convite para enviares à mão):
 
 - `RESEND_API_KEY` e `EMAIL_DE` (ex.: `Treino <treino@carlosbessa.pt>`): enviam os convites por email. O domínio tem de estar verificado no Resend.
-- `CONTACTO_EMAIL`: contacto que aparece em `/privacidade`.
+- `CONTACTO_EMAIL`: muda o contacto que aparece em `/privacidade`, `/privacy` e `/about` (por omissão, o que está em `lib/paginas.js`).
 
 As contas não têm ligação à tua Garmin nem ao painel pessoal. Os atletas registam os treinos à mão ou com o ficheiro .fit/.zip do relógio.
