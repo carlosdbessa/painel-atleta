@@ -66,3 +66,16 @@ npm run dev
 ## Painel do treinador (demonstração)
 
 `/treinador` mostra como seria a versão para treinadores, atrás da mesma password. Os atletas são inventados e as alterações ficam só no aparelho (localStorage). Não lê a base de dados nem a Garmin.
+
+## Contas de treinador e atleta
+
+1. No SQL Editor do Supabase, corre uma vez o `supabase/contas.sql`.
+2. No teu painel, em Definições, cria o convite de um treinador. O treinador convida os atletas por email.
+3. Entram todos em `/conta`. Não há registo aberto: só com convite (14 dias, uma utilização).
+
+Variáveis opcionais no Vercel (sem elas, a app mostra o link do convite para enviares à mão):
+
+- `RESEND_API_KEY` e `EMAIL_DE` (ex.: `Treino <treino@carlosbessa.pt>`): enviam os convites por email. O domínio tem de estar verificado no Resend.
+- `CONTACTO_EMAIL`: contacto que aparece em `/privacidade`.
+
+As contas não têm ligação à tua Garmin nem ao painel pessoal. Os atletas registam os treinos à mão ou com o ficheiro .fit/.zip do relógio.

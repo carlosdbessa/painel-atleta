@@ -12,7 +12,7 @@ input,button{font:inherit;width:100%;min-height:48px;padding:10px 14px;border:0;
 input{background:#fff;color:#1f1512}button{margin-top:12px;background:#1f1512;color:#fff;cursor:pointer}:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 </style></head><body><form method="post"><h1>Painel do atleta</h1><label for="p">Password</label>
 <input id="p" name="password" type="password" autocomplete="current-password" required autofocus><button>Entrar</button>
-${erro ? '<p role="alert">Password errada.</p>' : ''}</form></body></html>`,
+${erro ? '<p role="alert">Password errada.</p>' : ''}<p style="margin-top:22px"><a href="/conta" style="color:#fff">Sou treinador ou atleta</a></p></form></body></html>`,
   { status: erro ? 401 : 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 
 const biscoito = (v, s) =>
