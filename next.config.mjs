@@ -1,5 +1,5 @@
 export default {
-  outputFileTracingIncludes: { '/': ['./conteudo/**'] },
+  outputFileTracingIncludes: { '/': ['./conteudo/**'], '/treinador': ['./conteudo/treinador.html'] },
   async headers() {
     return [{ source: '/:p*', headers: [
       { key: 'X-Frame-Options', value: 'DENY' },

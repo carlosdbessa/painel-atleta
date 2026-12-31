@@ -62,3 +62,7 @@ npm run dev
 - `lib/fit.js`: os ritmos por quilómetro e o percurso, lidos do ficheiro do relógio
 - `lib/dados.js`: o cálculo da carga
 - `lib/sync.js`: a atualização
+
+## Painel do treinador (demonstração)
+
+`/treinador` mostra como seria a versão para treinadores, atrás da mesma password. Os atletas são inventados e as alterações ficam só no aparelho (localStorage). Não lê a base de dados nem a Garmin.
