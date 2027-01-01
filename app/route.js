@@ -3,10 +3,12 @@ import path from 'node:path';
 import { comSessao } from '@/lib/sessao';
 import { paginaDeErro } from '@/lib/erro';
 import { carregar } from '@/lib/dados';
+import { grupoDe, paraContas } from '@/lib/grupos';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(req) {
+  if (grupoDe(req)) return paraContas();
   try {
     return await abrir();
   } catch (e) {

@@ -4,10 +4,11 @@ import { contaAtual, fecharSessao } from '@/lib/contas';
 import { dadosAtleta, dadosTreinador } from '@/lib/equipa';
 import { pagina } from '@/lib/paginas';
 import { paginaDeErro } from '@/lib/erro';
+import { grupoDe } from '@/lib/grupos';
 
 export const dynamic = 'force-dynamic';
 
-const entrar = () => pagina('Entrar', `<h1>Entrar</h1><p>Para treinadores e atletas.</p><form data-acao="entrar"><label>Email<input name="email" type="email" autocomplete="username" required autofocus></label>
+const entrar = (g) => pagina(g?.nome ?? 'Entrar', `<h1>${g?.nome ?? 'Entrar'}</h1><p>${g ? 'Entra com a tua conta.' : 'Para treinadores e atletas.'}</p><form data-acao="entrar"><label>Email<input name="email" type="email" autocomplete="username" required autofocus></label>
 <label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Entrar</button><p id="m" role="alert"></p></form>
 <p style="margin-top:22px">As contas são criadas por convite. Se te esqueceste da password, pede um link novo ao teu treinador.</p>`);
 
@@ -17,11 +18,13 @@ export async function GET(req) {
     if (new URL(req.url).searchParams.has('sair'))
       return new Response(null, { status: 303, headers: { Location: '/conta', 'Set-Cookie': fecharSessao() } });
     const c = await contaAtual();
-    if (!c) return entrar();
+    const g = grupoDe(req);
+    if (!c) return entrar(g);
     const treinador = c.tipo === 'treinador';
     const html = await readFile(path.join(process.cwd(), 'conteudo', treinador ? 'treinador.html' : 'atleta.html'), 'utf8');
-    const dados = JSON.stringify(await (treinador ? dadosTreinador(c) : dadosAtleta(c))).replace(/</g, '\\u003c');
-    return new Response(html.replace('/*INICIAL*/null', () => dados), {
+    const dados = JSON.stringify({ ...(await (treinador ? dadosTreinador(c) : dadosAtleta(c))), grupo: g?.nome ?? null }).replace(/</g, '\\u003c');
+    const marca = g ? html.replace(/<title>[^<]*/, `<title>${g.nome}`).replace(/(apple-mobile-web-app-title" content=")[^"]*/, `$1${g.curto}`) : html;
+    return new Response(marca.replace('/*INICIAL*/null', () => dados), {
       headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store' },
     });
   } catch (e) {
