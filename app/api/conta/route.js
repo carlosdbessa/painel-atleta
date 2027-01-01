@@ -1,5 +1,5 @@
 import { after } from 'next/server';
-import { db, ok } from '@/lib/db';
+import { db, lerEstado, ok } from '@/lib/db';
 import { comSessao } from '@/lib/sessao';
 import { Aviso, abrirSessao, confere, contaAtual, criarConvite, emailLimpo, fecharSessao, gastarConvite, lerConvite, passwordNova, resumir, soltarConvite, texto, travao } from '@/lib/contas';
 import { diaValido, limparDetalhe, limparFeito, limparRitmos, limparTreino } from '@/lib/equipa';
@@ -118,7 +118,7 @@ const ACOES = {
     await dono();
     if (!configurada()) return { garmin: 'chaves' };
     const { data, error } = await T('garmin').select('conta_id');
-    return error ? { garmin: 'tabelas' } : { garmin: 'ok', morada: moradaReceber(), ligados: data.length };
+    return error ? { garmin: 'tabelas' } : { garmin: 'ok', morada: moradaReceber(), ligados: data.length, aviso: (await lerEstado(['garmin_aviso'])).garmin_aviso ?? null };
   },
   async convidarTreinador(b, req) {
     await dono();
