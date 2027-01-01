@@ -1,5 +1,7 @@
+import { after } from 'next/server';
 import { contaAtual } from '@/lib/contas';
 import { lerPedido, ligar } from '@/lib/garminContas';
+import { enviarPlano } from '@/lib/garminPlano';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -15,7 +17,9 @@ export async function GET(req) {
     // Quem volta tem de ser quem pediu: impede que alguém ligue a sua Garmin à conta de outro.
     const c = await contaAtual();
     if (c?.tipo !== 'atleta' || c.id !== p.conta) return ir('/conta?garmin=erro');
-    return ir('/conta?garmin=' + (await ligar(c.id, codigo, p.segredo)));
+    const r = await ligar(c.id, codigo, p.segredo);
+    if (r !== 'outra') after(() => enviarPlano(c.id).catch((e) => console.error('Plano para a Garmin:', e.message)));
+    return ir('/conta?garmin=' + r);
   } catch (e) {
     console.error(e);
     return ir('/conta?garmin=erro');

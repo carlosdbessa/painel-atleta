@@ -1,11 +1,14 @@
+import { after } from 'next/server';
 import { db, ok } from '@/lib/db';
 import { comSessao } from '@/lib/sessao';
 import { Aviso, abrirSessao, confere, contaAtual, criarConvite, emailLimpo, fecharSessao, gastarConvite, lerConvite, passwordNova, resumir, soltarConvite, texto, travao } from '@/lib/contas';
 import { diaValido, limparDetalhe, limparFeito, limparRitmos, limparTreino } from '@/lib/equipa';
 import { enviar } from '@/lib/email';
 import { configurada, desligar, moradaReceber } from '@/lib/garminContas';
+import { enviarPlano } from '@/lib/garminPlano';
 import { hoje, somar } from '@/lib/datas';
 
+export const maxDuration = 120;
 const T = (n) => db().from('painel_' + n);
 const origem = (req) => `${req.headers.get('x-forwarded-proto') ?? 'https'}://${req.headers.get('host')}`;
 const ID = /^[0-9a-f-]{36}$/;
@@ -141,6 +144,8 @@ const ACOES = {
     const por = x.filter(([, t]) => t).map(([dia, t]) => ({ atleta_id: a.id, dia, treino: limparTreino(t) })), tirar = x.filter(([, t]) => !t).map(([d]) => d);
     if (por.length) await ok(T('planos').upsert(por));
     if (tirar.length) await ok(T('planos').delete().eq('atleta_id', a.id).in('dia', tirar));
+    // O treinador não fica à espera: o plano segue para o relógio depois da resposta.
+    if (x.some(([d]) => d >= h && d < somar(h, 7))) after(() => enviarPlano(a.id).catch((e) => console.error('Plano para a Garmin:', e.message)));
   },
   async atleta(b) {
     const a = await meuAtleta(b.atleta), m = {};
@@ -175,6 +180,10 @@ const ACOES = {
   async apagarTreino(b) {
     const c = await sou('atleta');
     if (diaValido(String(b.dia))) await ok(T('feitos').delete().eq('atleta_id', c.id).eq('dia', b.dia));
+  },
+  async enviarPlano() {
+    const c = await sou('atleta');
+    return { aviso: await enviarPlano(c.id) };
   },
   async desligarGarmin() {
     const c = await sou('atleta');
