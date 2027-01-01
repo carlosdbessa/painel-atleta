@@ -3,6 +3,7 @@ import { comSessao } from '@/lib/sessao';
 import { Aviso, abrirSessao, confere, contaAtual, criarConvite, emailLimpo, fecharSessao, gastarConvite, lerConvite, passwordNova, resumir, soltarConvite, texto, travao } from '@/lib/contas';
 import { diaValido, limparDetalhe, limparFeito, limparRitmos, limparTreino } from '@/lib/equipa';
 import { enviar } from '@/lib/email';
+import { configurada, desligar, moradaReceber } from '@/lib/garminContas';
 import { hoje, somar } from '@/lib/datas';
 
 const T = (n) => db().from('painel_' + n);
@@ -110,6 +111,12 @@ const ACOES = {
     await dono();
     return { lista: await ok(T('contas').select('id,nome,email').eq('tipo', 'treinador').order('nome')) };
   },
+  async garminDono() {
+    await dono();
+    if (!configurada()) return { garmin: 'chaves' };
+    const { data, error } = await T('garmin').select('conta_id');
+    return error ? { garmin: 'tabelas' } : { garmin: 'ok', morada: moradaReceber(), ligados: data.length };
+  },
   async convidarTreinador(b, req) {
     await dono();
     return convidar(req, { ...b, tipo: 'treinador', treinador: null });
@@ -169,6 +176,15 @@ const ACOES = {
     const c = await sou('atleta');
     if (diaValido(String(b.dia))) await ok(T('feitos').delete().eq('atleta_id', c.id).eq('dia', b.dia));
   },
+  async desligarGarmin() {
+    const c = await sou('atleta');
+    try {
+      await desligar(c.id);
+    } catch (e) {
+      console.error(e);
+      throw new Aviso('A Garmin não respondeu. Tenta outra vez daqui a pouco.', 502);
+    }
+  },
   async deixarTreinador() {
     const c = await sou('atleta');
     await separar(c.id);
@@ -185,6 +201,8 @@ const ACOES = {
     const c = await sou();
     await travao(req, c.email);
     if (!(await confere(b.password, c.hash))) throw new Aviso('Password errada.');
+    // A conta apaga-se mesmo que a Garmin não responda.
+    if (configurada()) await desligar(c.id).catch((e) => console.error('Desligar Garmin:', e.message));
     await ok(T('convites').delete().eq('email', c.email));
     await ok(T('contas').delete().eq('id', c.id));
     return Response.json({ ok: true }, { headers: { 'Set-Cookie': fecharSessao() } });

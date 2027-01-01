@@ -1,6 +1,7 @@
 import { comSessao, iguais } from '@/lib/sessao';
 import { env } from '@/lib/env';
 import { sincronizar } from '@/lib/sync';
+import { renovarTodas } from '@/lib/garminContas';
 
 export const maxDuration = 120;
 
@@ -16,6 +17,7 @@ async function correr() {
 export async function GET(req) {
   if (!iguais(req.headers.get('authorization') ?? '', 'Bearer ' + env('CRON_SECRET')))
     return Response.json({ erro: 'Sem acesso.' }, { status: 401 });
+  await renovarTodas().catch((e) => console.error('Garmin dos atletas:', e.message));
   return correr();
 }
 // Chamado pelo painel.

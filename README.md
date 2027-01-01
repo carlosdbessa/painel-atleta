@@ -78,4 +78,12 @@ Variáveis opcionais no Vercel (sem elas, a app mostra o link do convite para en
 - `RESEND_API_KEY` e `EMAIL_DE` (ex.: `Treino <treino@carlosbessa.pt>`): enviam os convites por email. O domínio tem de estar verificado no Resend.
 - `CONTACTO_EMAIL`: muda o contacto que aparece em `/privacidade`, `/privacy` e `/about` (por omissão, o que está em `lib/paginas.js`).
 
-As contas não têm ligação à tua Garmin nem ao painel pessoal. Os atletas registam os treinos à mão ou com o ficheiro .fit/.zip do relógio.
+As contas não têm ligação à tua Garmin nem ao painel pessoal. Os atletas registam os treinos à mão, com o ficheiro .fit/.zip do relógio, ou ligam a conta Garmin.
+
+### Garmin dos atletas
+
+1. Corre o `supabase/garmin.sql` no SQL Editor.
+2. No Vercel, cria `GARMIN_CLIENT_ID` e `GARMIN_CLIENT_SECRET` (tipo Secret), com as chaves do portal da Garmin, e publica de novo.
+3. No teu painel, em Definições > Garmin dos atletas, copia o endereço secreto e cola-o nas ferramentas da Garmin, em Activities, Activity Details, Deregistrations e User Permissions.
+
+O código está em `lib/garminContas.js`. Os tokens ficam cifrados com uma chave que depende do `CRON_SECRET`: se o mudares, os atletas têm de voltar a ligar e o endereço secreto muda.
