@@ -84,7 +84,7 @@ As contas não têm ligação à tua Garmin nem ao painel pessoal. Os atletas re
 
 1. Corre o `supabase/garmin.sql` no SQL Editor.
 2. No Vercel, cria `GARMIN_CLIENT_ID` e `GARMIN_CLIENT_SECRET` (tipo Secret), com as chaves do portal da Garmin, e publica de novo.
-3. No teu painel, em Definições > Garmin dos atletas, copia o endereço secreto e cola-o nas ferramentas da Garmin, em Activities, Activity Details, Deregistrations e User Permissions.
+3. No teu painel, em Definições > Garmin dos atletas, copia o endereço secreto e cola-o nas ferramentas da Garmin, em Activities, Activity Details, Activity Files, Deregistrations e User Permissions.
 
 4. Para o plano seguir para o relógio, corre também o `supabase/garmin-plano.sql`. Seguem os próximos 7 dias, quando o treinador muda o plano e todas as manhãs (`lib/garminPlano.js`).
 

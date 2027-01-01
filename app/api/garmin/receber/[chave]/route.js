@@ -2,7 +2,7 @@ import { gunzipSync } from 'node:zlib';
 import { anotarAviso, configurada, receber, veioDaGarmin } from '@/lib/garminContas';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 export const GET = () => new Response('ok');
 /** A Garmin envia para aqui os treinos de quem ligou a conta. */
