@@ -80,6 +80,10 @@ Variáveis opcionais no Vercel (sem elas, a app mostra o link do convite para en
 
 As contas não têm ligação à tua Garmin nem ao painel pessoal. Os atletas registam os treinos à mão, com o ficheiro .fit/.zip do relógio, ou ligam a conta Garmin.
 
+### Limites dos treinadores
+
+Corre o `supabase/treinadores.sql`. No teu painel, em Definições > Contas de treinador, escolhes o acesso ao convidar (teste de 15 dias com 5 atletas, ou oferta sem limites) e mudas depois o máximo e o prazo. Vazio é sem limite. Quando o prazo acaba, o treinador continua a ver tudo, mas não marca treinos nem convida. As regras estão em `lib/limites.js`.
+
 ### Garmin dos atletas
 
 1. Corre o `supabase/garmin.sql` no SQL Editor.

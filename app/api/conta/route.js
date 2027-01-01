@@ -6,6 +6,7 @@ import { diaValido, limparDetalhe, limparFeito, limparRitmos, limparTreino } fro
 import { enviar } from '@/lib/email';
 import { configurada, desligar, moradaReceber } from '@/lib/garminContas';
 import { enviarPlano } from '@/lib/garminPlano';
+import { exigirEntrada, exigirLugar, exigirPrazo, ocupacao, TESTE } from '@/lib/limites';
 import { hoje, somar } from '@/lib/datas';
 
 export const maxDuration = 120;
@@ -31,12 +32,14 @@ async function dono() {
 async function porEmail(email) {
   return (await ok(T('contas').select('*').eq('email', email)))[0];
 }
-async function convidar(req, { nome, email, tipo, treinador }) {
+const FALTA = 'Falta correr o supabase/treinadores.sql no Supabase.';
+async function convidar(req, { nome, email, tipo, treinador, teste }) {
   const n = texto(nome, 60, 'Nome'), e = emailLimpo(email);
   if (!n) throw new Aviso('Escreve o nome.');
   const ja = await porEmail(e);
   if (ja && (tipo === 'treinador' || ja.tipo === 'treinador')) throw new Aviso('Já há uma conta com este email.');
   if (ja && ja.treinador_id === treinador.id) throw new Aviso('Este atleta já está na tua equipa.');
+  if (treinador) await exigirLugar(treinador, e);
   // Um convite novo anula o anterior para o mesmo email.
   let q = T('convites').delete().eq('email', e).eq('tipo', tipo);
   if (treinador) {
@@ -45,9 +48,9 @@ async function convidar(req, { nome, email, tipo, treinador }) {
     if (p.length >= 40) throw new Aviso('Já enviaste muitos convites hoje. Continua amanhã.', 429);
   }
   await ok(q);
-  const link = `${origem(req)}/conta/criar?convite=${await criarConvite({ tipo, nome: n, email: e, treinador_id: treinador?.id ?? null }, 14)}`;
+  const link = `${origem(req)}/conta/criar?convite=${await criarConvite({ tipo, nome: n, email: e, treinador_id: treinador?.id ?? null, ...(teste ? { teste: true } : {}) }, 14)}`;
   const enviado = await enviar({ para: e, link, botao: treinador ? 'Aceitar convite' : 'Criar conta', assunto: treinador ? `${treinador.nome} convidou-te para a equipa` : 'Cria a tua conta de treinador',
-    linhas: [`Olá, ${n}.`, treinador ? `${treinador.nome} convidou-te para acompanhar os teus treinos. Cria a tua conta para veres o plano e registares o que corres.` : 'Tens um convite para criares a tua conta de treinador.', 'O convite é só para ti e dura 14 dias.'] });
+    linhas: [`Olá, ${n}.`, teste ? `Tens um convite para criares a tua conta de treinador e experimentares a app durante ${TESTE.dias} dias, com até ${TESTE.atletas} atletas.` : treinador ? `${treinador.nome} convidou-te para acompanhar os teus treinos. Cria a tua conta para veres o plano e registares o que corres.` : 'Tens um convite para criares a tua conta de treinador.', 'O convite é só para ti e dura 14 dias.'] });
   return { link, enviado, email: e, nome: n };
 }
 async function linkPassword(req, conta) {
@@ -83,9 +86,12 @@ const ACOES = {
     if (!nome) throw new Aviso('Escreve o teu nome.');
     if (v.tipo === 'atleta' && b.autorizo !== true) throw new Aviso('Para continuares, tens de autorizar o treinador a ver os teus treinos.');
     if (await porEmail(v.email)) throw new Aviso('Já há uma conta com este email. Abre o convite outra vez.');
+    if (v.tipo === 'atleta') await exigirEntrada(v.treinador_id);
     await gastarConvite(v.id);
     try {
-      return entrou((await ok(T('contas').insert({ tipo: v.tipo, nome, email: v.email, hash, treinador_id: v.treinador_id, autorizou: v.tipo === 'atleta' ? new Date().toISOString() : null }).select('*')))[0]);
+      return entrou((await ok(T('contas').insert({ tipo: v.tipo, nome, email: v.email, hash, treinador_id: v.treinador_id, autorizou: v.tipo === 'atleta' ? new Date().toISOString() : null,
+        // O teste conta a partir do dia em que a conta é criada.
+        ...(v.tipo === 'treinador' && v.teste ? { max_atletas: TESTE.atletas, valido_ate: somar(hoje(), TESTE.dias) } : {}) }).select('*')))[0]);
     } catch (e) {
       await soltarConvite(v.id);
       throw e;
@@ -97,6 +103,7 @@ const ACOES = {
     const c = await porEmail(v.email);
     if (!(await confere(b.password, c?.hash)) || c.tipo !== 'atleta') throw new Aviso('Password errada.', 401);
     if (b.autorizo !== true) throw new Aviso('Para continuares, tens de autorizar o treinador a ver os teus treinos.');
+    if (c.treinador_id !== v.treinador_id) await exigirEntrada(v.treinador_id);
     await gastarConvite(v.id);
     await ok(T('contas').update({ treinador_id: v.treinador_id, autorizou: new Date().toISOString() }).eq('id', c.id));
     return entrou(c);
@@ -112,7 +119,18 @@ const ACOES = {
   // Dono da app, com a sessão do painel pessoal
   async treinadores() {
     await dono();
-    return { lista: await ok(T('contas').select('id,nome,email').eq('tipo', 'treinador').order('nome')) };
+    const L = await ok(T('contas').select('*').eq('tipo', 'treinador').order('nome')), o = await ocupacao(L.map((x) => x.id));
+    return { limites: !L.length || 'max_atletas' in L[0], hoje: hoje(), lista: L.map((x) => ({ id: x.id, nome: x.nome, email: x.email, atletas: o.get(x.id).atletas, convites: o.get(x.id).convites, max: x.max_atletas ?? null, ate: x.valido_ate ?? null })) };
+  },
+  async limitesTreinador(b) {
+    await dono();
+    const max = b.max == null || b.max === '' ? null : Number(b.max), ate = b.ate || null;
+    if (max !== null && !(Number.isInteger(max) && max >= 1 && max <= 1000)) throw new Aviso('O máximo de atletas vai de 1 a 1000. Vazio é sem limite.');
+    if (ate && !diaValido(ate)) throw new Aviso('Data inválida.');
+    if (!ID.test(String(b.id))) throw new Aviso('Treinador não encontrado.', 404);
+    const { data, error } = await T('contas').update({ max_atletas: max, valido_ate: ate }).eq('id', b.id).eq('tipo', 'treinador').select('id');
+    if (error) throw /max_atletas|valido_ate/.test(error.message) ? new Aviso(FALTA) : new Error('Supabase: ' + error.message);
+    if (!data.length) throw new Aviso('Treinador não encontrado.', 404);
   },
   async garminDono() {
     await dono();
@@ -122,7 +140,12 @@ const ACOES = {
   },
   async convidarTreinador(b, req) {
     await dono();
-    return convidar(req, { ...b, tipo: 'treinador', treinador: null });
+    const teste = b.plano !== 'oferta';
+    try {
+      return await convidar(req, { nome: b.nome, email: b.email, tipo: 'treinador', treinador: null, teste });
+    } catch (e) {
+      throw teste && /'teste'|"teste"/.test(e.message) ? new Aviso(FALTA) : e;
+    }
   },
   async passwordTreinador(b, req) {
     await dono();
@@ -132,13 +155,14 @@ const ACOES = {
   },
   // Treinador
   async convidar(b, req) {
-    return convidar(req, { ...b, tipo: 'atleta', treinador: await sou('treinador') });
+    return convidar(req, { nome: b.nome, email: b.email, tipo: 'atleta', treinador: await sou('treinador') });
   },
   async cancelarConvite(b) {
     const c = await sou('treinador');
     await ok(T('convites').delete().eq('id', String(b.id)).eq('treinador_id', c.id));
   },
   async plano(b) {
+    exigirPrazo(await sou('treinador'));
     const a = await meuAtleta(b.atleta), x = Object.entries(b.dias ?? {}), h = hoje();
     if (!x.length || x.length > 100 || !x.every(([d]) => diaValido(d) && d >= somar(h, -63) && d <= somar(h, 370))) throw new Aviso('Dias inválidos.');
     const por = x.filter(([, t]) => t).map(([dia, t]) => ({ atleta_id: a.id, dia, treino: limparTreino(t) })), tirar = x.filter(([, t]) => !t).map(([d]) => d);

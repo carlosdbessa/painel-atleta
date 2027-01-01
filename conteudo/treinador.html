@@ -82,7 +82,7 @@ dialog .bl{display:grid;align-items:end;grid-template-columns:minmax(0,2fr) minm
 .ce{display:flex;align-items:center;gap:10px;min-height:46px;margin:0!important;border-top:1px solid var(--line)}.ce:first-child{border:0}dialog .ce input{width:24px;flex:none}.ce small{margin-left:auto;color:var(--dim)}</style></head><body>
 <header class="topo"><p id="tit" class="vd">Os meus atletas</p><a class="vd ico" href="/" aria-label="O meu painel de atleta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></a></header>
 <main>
-<div class="v" id="v-atletas"><section class="g l"><p id="grupo" hidden style="font-weight:600;margin-bottom:4px"></p><h1 id="resumo"></h1><p id="hoje" style="margin-top:6px"></p></section><div class="at l" id="lista"></div>
+<div class="v" id="v-atletas"><section class="g l"><p id="grupo" hidden style="font-weight:600;margin-bottom:4px"></p><h1 id="resumo"></h1><p id="hoje" style="margin-top:6px"></p><p id="lim" style="margin-top:10px" hidden></p></section><div class="at l" id="lista"></div>
 <div id="convites" class="l" hidden></div><section class="g l demo" id="avdemo">Demonstração: estes atletas são inventados. O que mudares fica só neste aparelho. <button id="limpa" style="margin-top:10px">Repor a demonstração</button></section></div>
 <div class="v" id="v-atleta" hidden></div>
 <div class="v" id="v-semana" hidden><section class="g o l"><div class="tt"><h2 id="ts"></h2><button data-sem="-1" aria-label="Semana anterior">←</button><button data-sem="1" aria-label="Semana seguinte">→</button></div><p class="dim">Toca num treino para o mudar.</p><button class="p" data-escreve style="margin-top:12px">Escrever a semana</button><div class="scroll" style="margin-top:12px"><table class="eq" id="eq"></table></div></section></div>
@@ -216,6 +216,9 @@ let tz;const diz=t=>{$('fz').textContent=t;$('fz').hidden=false;clearTimeout(tz)
 const muda=(a,d,x)=>{if(REAL)return mudaReal(a,d,x);const e=ED[a.id]??={};if(x)e[d]=x;else delete e[d];guarda()};
 // Um dia sem treino copia-se como dia vazio, não como descanso marcado.
 const poeDia=(a,d,p)=>{if(p===VAZIO&&REAL)return muda(a,d,null);p={...p};delete p.mudado;delete p.seu;muda(a,d,p)};
+// Prazo terminado: vê-se tudo, mas não se marca nem se convida.
+const FIM=!!REAL?.ate&&REAL.ate<HOJE,travado=()=>{if(FIM)diz('O teu período terminou: já não podes mudar o plano');return FIM};
+function limites(){if(!REAL||(!REAL.ate&&!REAL.max))return;const n=REAL.ate?dif(REAL.ate):0,d=REAL.ate?.split('-').reverse().join('/'),u=AT.length+REAL.convites.filter(x=>!x.velho).length;$('lim').hidden=false;$('lim').style.color=FIM?'var(--red)':'';$('lim').innerHTML=FIM?`<b>O teu período terminou a ${d}.</b> Continuas a ver os atletas, mas não podes marcar treinos nem convidar. Para continuares, escreve para <a href="mailto:${esc(REAL.contacto)}" style="color:inherit">${esc(REAL.contacto)}</a>.`:[REAL.max?`${u} de ${REAL.max} atletas${REAL.convites.length?', com os convites por responder':''}.`:'',REAL.ate?`Válido até ${d}${n<=15?n?`, faltam ${n} ${plural(n,'dia','dias')}`:', termina hoje':''}.`:''].filter(Boolean).join(' ')}
 let qa,qd;const V=i=>num($(i).value)||0;
 const bloco=(b={})=>{const d=document.createElement('div');d.className='bl';d.innerHTML=`<label>Repetições<input data-k="n" type="number" inputmode="numeric" min="1" max="60" step="1" value="${b.n??''}" required></label><label>Distância ou tempo<span class="du"><input data-k="q" type="number" inputmode="decimal" min="0.1" max="20000" step="any" value="${b.q??''}" required><select data-k="u" aria-label="Unidade">${['m','km','min','s'].map(u=>`<option${u==(b.u||'m')?' selected':''}>${u}</option>`).join('')}</select></span></label><label>Ritmo por km<input data-k="p" inputmode="numeric" placeholder="3:20" pattern="\\d{1,2}:[0-5]\\d" title="Minutos e segundos, como 3:20" value="${b.p?r(b.p):''}"></label><label>Pausa entre cada (min)<input data-k="r" type="number" inputmode="decimal" min="0" max="30" step="any" value="${b.r?Math.round(b.r*100)/100:''}"></label><p class="cx"></p>`;$('blocos').append(d);arruma()};
 const arruma=()=>[...$('blocos').children].forEach((d,i,o)=>d.lastChild.innerHTML=o.length>1?`<button type="button" data-tira>Tirar esta série</button>`:'');
@@ -227,7 +230,7 @@ $('vtf').onclick=()=>$('vt').close();$('vtm').onclick=()=>{$('vt').close();edita
 function campos(){const q=$('edtp').value=='qualidade';$('serie').hidden=!q;$('serie').disabled=!q;$('simples').hidden=q;$('simples').disabled=q;if(q)total()}
 function poe(s){$('aqv').value=s.aq?.v||'';$('aqu').value=s.aq?.u||'min';$('d1').value=s.d1||'';$('d2').value=s.d2||'';$('rlv').value=s.rl?.v||'';$('rlu').value=s.rl?.u||'min';$('blocos').innerHTML='';s.b.forEach(bloco)}
 const NOVA={aq:{v:25,u:'min'},d1:1,b:[{u:'m',r:3}],d2:1,rl:{v:10,u:'min'}};
-function edita(a,d){qa=a;qd=d;const p=plano(a,d);$('edt').textContent=`${a.n}, ${dia(d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}`;$('edtp').value=p.tipo;$('edkm').value=p.km;$('edtx').value=p.t;const l=p.tipo=='qualidade'&&(p.s||le(p.t,a)?.s);poe(l?(p.s?l:{...NOVA,b:l.b}):NOVA);campos();$('ed').returnValue='';$('ed').showModal()}
+function edita(a,d){if(travado())return;qa=a;qd=d;const p=plano(a,d);$('edt').textContent=`${a.n}, ${dia(d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}`;$('edtp').value=p.tipo;$('edkm').value=p.km;$('edtx').value=p.t;const l=p.tipo=='qualidade'&&(p.s||le(p.t,a)?.s);poe(l?(p.s?l:{...NOVA,b:l.b}):NOVA);campos();$('ed').returnValue='';$('ed').showModal()}
 $('edtp').onchange=()=>{if($('edtp').value=='descanso'){$('edkm').value=0;$('edtx').value='Descanso'}else if($('edtp').value=='facil'){const p=FAC(qa),R=rit(qa);if(!+$('edkm').value)$('edkm').value=p.km;$('edtx').value=`Corrida fácil, ${r(R.f0)}–${r(R.f1)}`}campos()};
 $('serie').oninput=total;$('mais').onclick=()=>{bloco({u:'m',r:3});total()};$('blocos').onclick=e=>{const b=e.target.closest('[data-tira]');if(b){b.closest('.bl').remove();arruma();total()}};
 $('ed').onclose=()=>{const v=$('ed').returnValue;if(!v)return;if(v=='repor')muda(qa,qd,null);else{const tipo=$('edtp').value,t=$('edtx').value.trim()||'Treino',m=/(\d+):(\d\d)–(\d+):(\d\d)/.exec(t),fa=['facil','longo'].includes(tipo)&&m;muda(qa,qd,tipo=='qualidade'?faz(leS(),qa):{tipo,km:tipo=='descanso'?0:+$('edkm').value,t,...(fa?{a:m[1]*60+ +m[2],b:m[3]*60+ +m[4]}:{})})}tudo();ir(vista);diz(v=='ok'?'Treino guardado':'Treino reposto')};
@@ -259,6 +262,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('#eq [data-d]'))return abre(AT.find(a=>a.id==b.dataset.a),b.dataset.d);
  if(b=q('[data-ns]')){ns+=+b.dataset.ns;return atleta()}
  if(b=q('[data-sem]')){sa+=+b.dataset.sem;return semana()}
+ if(q('[data-escreve],[data-cop],[data-copia],[data-troca]')&&travado())return;
  if(q('[data-escreve]'))return abreSemana(null,sa);
  if(b=q('[data-cop]'))return abreCopia(b.dataset.cop);
  if(q('[data-troca]')){muda(at,HOJE,{...FAC(at)});tudo();return diz('Trocado por corrida fácil')}
@@ -266,7 +270,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(q('#limpa')){ED={};guarda();tudo();diz('Demonstração reposta')}});
 $('eq').onkeydown=e=>{if(['Enter',' '].includes(e.key)&&e.target.dataset.d){e.preventDefault();e.target.click()}};
 if(REAL?.grupo){$('grupo').textContent=REAL.grupo;$('grupo').hidden=false}
-if(REAL){$('avdemo').hidden=true;document.querySelector('.topo .ico').outerHTML='<button data-ir="conta" aria-label="A minha conta">'+document.querySelector('.topo .ico').innerHTML+'</button>';if(!AT.length)document.querySelector('#v-semana [data-escreve]').hidden=true;convites();vistaConta()}
+if(REAL){$('avdemo').hidden=true;document.querySelector('.topo .ico').outerHTML='<button data-ir="conta" aria-label="A minha conta">'+document.querySelector('.topo .ico').innerHTML+'</button>';if(!AT.length)document.querySelector('#v-semana [data-escreve]').hidden=true;convites();vistaConta()}limites();
 tudo();ir('atletas');
 }
 </script></body></html>
