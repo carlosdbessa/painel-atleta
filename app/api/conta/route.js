@@ -222,6 +222,40 @@ const ACOES = {
     const c = await sou('atleta');
     await separar(c.id);
   },
+  // Treinador: treinos guardados para voltar a usar
+  async guardarTreino(b) {
+    const c = await sou('treinador'), treino = limparTreino(b.treino), ja = await ok(T('biblioteca').select('id').eq('treinador_id', c.id).limit(200));
+    if (ja.length >= 100) throw new Aviso('Já tens 100 treinos guardados. Apaga algum primeiro.');
+    const r = await ok(T('biblioteca').insert({ treinador_id: c.id, treino, ritmos: b.ritmos ? limparRitmos(b.ritmos) : null }).select('id,treino,ritmos'));
+    return { item: r[0] };
+  },
+  async tirarTreino(b) {
+    const c = await sou('treinador');
+    if (ID.test(String(b.id))) await ok(T('biblioteca').delete().eq('id', b.id).eq('treinador_id', c.id));
+  },
+  // Conversa sobre um treino, entre o atleta e o treinador que ele autorizou
+  async comentar(b) {
+    const c = await sou(), a = c.tipo === 'treinador' ? await meuAtleta(b.atleta) : c, h = hoje(), t = texto(b.texto, 500, 'Mensagem');
+    if (!a.treinador_id) throw new Aviso('Ainda não tens treinador.');
+    if (!t) throw new Aviso('Escreve a mensagem.');
+    if (!diaValido(String(b.dia)) || b.dia > h || b.dia < somar(h, -63)) throw new Aviso('Só dá para comentar treinos dos últimos dois meses.');
+    const ja = await ok(T('comentarios').select('id').eq('atleta_id', a.id).eq('dia', b.dia).limit(60));
+    if (ja.length >= 50) throw new Aviso('Este treino já tem muitas mensagens.');
+    const r = await ok(T('comentarios').insert({ atleta_id: a.id, treinador_id: a.treinador_id, dia: b.dia, de: c.tipo, texto: t }).select('id,de,texto,lido,em'));
+    return { item: r[0] };
+  },
+  async lido(b) {
+    const c = await sou(), a = c.tipo === 'treinador' ? await meuAtleta(b.atleta) : c;
+    if (!diaValido(String(b.dia))) throw new Aviso('Dia inválido.');
+    let q = T('comentarios').update({ lido: true }).eq('atleta_id', a.id).eq('dia', b.dia).eq('de', c.tipo === 'treinador' ? 'atleta' : 'treinador');
+    if (c.tipo === 'treinador') q = q.eq('treinador_id', c.id);
+    await ok(q);
+  },
+  async apagarComentario(b) {
+    const c = await sou();
+    if (!/^\d{1,15}$/.test(String(b.id))) throw new Aviso('Mensagem não encontrada.', 404);
+    await ok(T('comentarios').delete().eq('id', b.id).eq('de', c.tipo).eq(c.tipo === 'treinador' ? 'treinador_id' : 'atleta_id', c.id));
+  },
   // Todos
   async mudarPassword(b, req) {
     const c = await sou();
